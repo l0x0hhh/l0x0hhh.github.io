@@ -1,357 +1,26 @@
-
-
-<!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
-
-
-
-<head><!-- hexo injector head_begin start --><link rel="stylesheet" href="/css/my-avatar.css"><!-- hexo injector head_begin end -->
-  <meta charset="UTF-8">
-
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
-  
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  
-  <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="鎏灏">
-  <meta name="keywords" content="奇思妙想">
-  
-    <meta name="description" content="函数定义、声明、模块化开发实践">
-<meta property="og:type" content="article">
-<meta property="og:title" content="C语言函数及模块化开发实践">
-<meta property="og:url" content="https://l0x0hhh.github.io/2025/02/19/study/index.html">
-<meta property="og:site_name" content="Aurora">
-<meta property="og:description" content="函数定义、声明、模块化开发实践">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2025-02-19T09:48:09.000Z">
-<meta property="article:modified_time" content="2025-03-13T02:49:10.682Z">
-<meta property="article:author" content="鎏灏">
-<meta property="article:tag" content="C语言">
-<meta name="twitter:card" content="summary_large_image">
-  
-  
-    <meta name="referrer" content="no-referrer-when-downgrade">
-  
-  
-  <title>C语言函数及模块化开发实践 - Aurora</title>
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
-
-
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
-
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
-
-
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-
-  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
-  
-    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
-  
-
-
-
-
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"l0x0hhh.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":60,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":"❡"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
-
-    if (CONFIG.web_analytics.follow_dnt) {
-      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
-    }
-  </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-
-
-  
-<meta name="generator" content="Hexo 7.3.0"></head>
-
-
-<body>
-  
-
-  <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>晚鲸</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/" target="_self">
-                <i class="iconfont icon-home-fill"></i>
-                <span>首页</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>归档</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/categories/" target="_self">
-                <i class="iconfont icon-category-fill"></i>
-                <span>分类</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/tags/" target="_self">
-                <i class="iconfont icon-tags-fill"></i>
-                <span>标签</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/links/" target="_self">
-                <i class="iconfont icon-link-fill"></i>
-                <span>友链</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="https://gitee.com/" target="_self">
-                <i class="iconfont icon-gitee-fill"></i>
-                <span>gitee</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="https://github.com/" target="_self">
-                <i class="iconfont icon-github-fill"></i>
-                <span>github</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/" target="_self">
-                <i class="iconfont icon-user-fill"></i>
-                <span>关于</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-</nav>
-
-  
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="C语言函数及模块化开发实践"></span>
-          
-        </div>
-
-        
-          
-  <div class="mt-3">
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-author" aria-hidden="true"></i>
-        鎏灏
-      </span>
-    
-    
-      <span class="post-meta">
-        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
-        <time datetime="2025-02-19 17:48" pubdate>
-          2025年2月19日 下午
-        </time>
-      </span>
-    
-  </div>
-
-  <div class="mt-1">
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-chart"></i>
-        
-          1.3k 字
-        
-      </span>
-    
-
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-clock-fill"></i>
-        
-        
-        
-          11 分钟
-        
-      </span>
-    
-
-    
-    
-      
-        <span id="busuanzi_container_page_pv" style="display: none">
-          <i class="iconfont icon-eye" aria-hidden="true"></i>
-          <span id="busuanzi_value_page_pv"></span> 次
-        </span>
-        
-
-      
-    
-  </div>
-
-
-        
-      </div>
-
-      
-    </div>
-  </div>
-</div>
-
-</div>
-
-  </header>
-
-  <main>
-    
-      
-
-<div class="container-fluid nopadding-x">
-  <div class="row nomargin-x">
-    <div class="side-col d-none d-lg-block col-lg-2">
-      
-
-    </div>
-
-    <div class="col-lg-8 nopadding-x-md">
-      <div class="container nopadding-x-md" id="board-ctn">
-        <div id="board">
-          <article class="post-content mx-auto">
-            <h1 id="seo-header">C语言函数及模块化开发实践</h1>
-            
-            
-              <div class="markdown-body">
-                
-                <h2 id="一、函数定义与声明"><a href="#一、函数定义与声明" class="headerlink" title="一、函数定义与声明"></a>一、函数定义与声明</h2><h3 id="1-函数定义"><a href="#1-函数定义" class="headerlink" title="1. 函数定义"></a>1. 函数定义</h3><p>函数定义是函数功能的具体实现，包含完整的实现逻辑。其语法结构如下：</p>
-<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">// 函数定义示例</span><br><span class="hljs-type">int</span> <span class="hljs-title function_">sum</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> &#123;<br>    <span class="hljs-type">int</span> result = a + b;<br>    <span class="hljs-keyword">return</span> result;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<table>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><meta name="description" content="函数定义、声明、模块化开发实践"><meta name="generator" content="Astro v7.5.3"><meta property="og:title" content="C语言函数及模块化开发实践 · Aurora"><meta property="og:description" content="函数定义、声明、模块化开发实践"><meta property="og:image" content="https://l0x0hhh.github.io/images/whales-large.webp"><link rel="icon" href="/assets/sign.svg" type="image/svg+xml"><link rel="canonical" href="https://l0x0hhh.github.io/2025/02/19/study/"><link rel="alternate" type="application/rss+xml" title="Aurora 文章订阅" href="/rss.xml"><link rel="preload" as="font" type="font/woff" href="/fonts/writing.woff" crossorigin="anonymous"><link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader.woff2" crossorigin="anonymous"><title>C语言函数及模块化开发实践 · Aurora</title><script>
+    /* 同步应用访客选择，避免首页先闪过默认主题。 */
+    try {
+      const theme=localStorage.getItem('meet.theme')
+      if (['day','paper','night','blueprint'].includes(theme)) document.documentElement.dataset.theme=theme
+    } catch {}
+  </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CRptGS2k.js"></script><script src="/assets/night-radio.js" defer></script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.C-7ZwhEC.js"></script><link rel="stylesheet" href="/_astro/Base.DboQJ4lm.css"><link rel="stylesheet" href="/_astro/_..Cc-NyQy9.css"><link rel="stylesheet" href="/_astro/pages.Cq335Zt_.css"></head><body class="reading-view"><a href="#main" class="skip">跳到正文</a><div class="graph-paper" aria-hidden="true"></div><div class="mobile-header"><a href="/" class="wordmark"><svg class="glyph" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17 6 6l5 7 8-7-3 11M4 20q6-3 14-1M20 2v4m-2-2h4"></path></svg>Aurora</a><div><button class="listen" data-music-room aria-label="打开播放器" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12 M9 17c0 4-6 5-6 1s6-4 6-1 M20 15c0 4-6 5-6 1s6-4 6-1"></path></svg></button><button class="color-toggle" aria-label="主题选择"><svg class="glyph" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"></path></svg></button><button id="menu-toggle" aria-label="打开导航" aria-expanded="false" aria-controls="site-nav"><svg class="glyph" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button></div></div><nav class="dock" id="site-nav" aria-label="站点导航"><a href="/" aria-label="首页" data-tip="首页" class="logo"><svg class="glyph" aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17 6 6l5 7 8-7-3 11M4 20q6-3 14-1M20 2v4m-2-2h4"></path></svg><span>首页</span></a><a href="/blog/" aria-label="文章" data-tip="文章" aria-current="page"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q6.5 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"></path></svg><span>文章</span></a><a href="/photos/" aria-label="相册" data-tip="相册"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l1.5-3h7L17 7h4q1 0 1 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9q0-2 1-2M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"></path></svg><span>相册</span></a><a href="/projects/" aria-label="作品" data-tip="作品"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg><span>作品</span></a><a href="/archives/" aria-label="归档" data-tip="归档"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v5H3zM5 9v10q0 1 1 1h12q1 0 1-1V9M10 13h4"></path></svg><span>归档</span></a><a href="/links/" aria-label="友链" data-tip="友链"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 14.5 5-5M7 12l-2.4 2.4a4.3 4.3 0 0 0 6 6l3.1-3.1a4.3 4.3 0 0 0-.1-6.2m3.4.9 2.4-2.4a4.3 4.3 0 0 0-6-6l-3.1 3.1a4.3 4.3 0 0 0 .1 6.2"></path></svg><span>友链</span></a><a href="/about/" aria-label="关于" data-tip="关于"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 7a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 0 1 8.4 0M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg><span>关于</span></a><div class="divider"></div><button class="listen" data-music-room aria-label="打开播放器" aria-haspopup="dialog" data-tip="打开播放器"><svg class="glyph" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12 M9 17c0 4-6 5-6 1s6-4 6-1 M20 15c0 4-6 5-6 1s6-4 6-1"></path></svg></button></nav><aside class="palette" aria-label="页面外观"><div class="swatches"><button aria-label="夜色主题" data-tip="夜色" data-color="night"><span></span></button><button aria-label="晨光主题" data-tip="晨光" data-color="day"><span></span></button><button aria-label="手稿主题" data-tip="手稿" data-color="paper"><span></span></button><button aria-label="蓝图主题" data-tip="蓝图" data-color="blueprint"><span></span></button></div></aside><main id="main" class="page-shell"><div class="reading-progress" aria-hidden="true"></div><div class="post-heading" id="seo-header"><a class="backlink" href="/blog/"><svg class="glyph" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"></path></svg> 所有文章</a><h1>C语言函数及模块化开发实践</h1><div class="byline"><a href="/about/"><img src="/images/avatar.webp" alt="" width="26" height="26"> 鎏灏</a><time datetime="2025-02-19T17:48:09+08:00">2025.02.19</time><span>约 4 分钟</span><button id="copy-link" class="share-link"><svg class="glyph" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3M12 15V2M7.5 6.5 12 2l4.5 4.5"></path></svg> 复制链接</button></div></div><div class="columns story reading-columns"><aside class="bookmarks"><details class="table-contents" open><summary>文章目录 <svg class="glyph" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"></path></svg></summary><nav aria-label="文章目录"><a href="#%E4%B8%80%E3%80%81%E5%87%BD%E6%95%B0%E5%AE%9A%E4%B9%89%E4%B8%8E%E5%A3%B0%E6%98%8E">一、函数定义与声明</a><a class="minor" href="#1-%E5%87%BD%E6%95%B0%E5%AE%9A%E4%B9%89">1. 函数定义</a><a class="minor" href="#2-%E5%87%BD%E6%95%B0%E5%A3%B0%E6%98%8E">2. 函数声明</a><a class="minor" href="#%E5%A3%B0%E6%98%8E%E4%B8%8E%E5%AE%9A%E4%B9%89%E5%AF%B9%E6%AF%94">声明与定义对比</a><a href="#%E4%BA%8C%E3%80%81%E4%BD%9C%E7%94%A8%E5%9F%9F%E8%A7%84%E5%88%99">二、作用域规则</a><a class="minor" href="#1-%E5%85%A8%E5%B1%80%E4%BD%9C%E7%94%A8%E5%9F%9F">1. 全局作用域</a><a class="minor" href="#2-%E5%B1%80%E9%83%A8%E4%BD%9C%E7%94%A8%E5%9F%9F">2. 局部作用域</a><a class="minor" href="#3-%E5%9D%97%E4%BD%9C%E7%94%A8%E5%9F%9F">3. 块作用域</a><a href="#%E4%B8%89%E3%80%81%E6%A8%A1%E5%9D%97%E5%8C%96%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5">三、模块化开发实践</a><a class="minor" href="#1-%E5%B7%A5%E7%A8%8B%E7%BB%93%E6%9E%84%E5%BB%BA%E8%AE%AE">1. 工程结构建议</a><a class="minor" href="#2-%E6%93%8D%E4%BD%9C%E6%AD%A5%E9%AA%A4">2. 操作步骤</a><a class="minor" href="#3-%E9%9D%99%E6%80%81%E5%BA%93%E5%B0%81%E8%A3%85%EF%BC%88%E8%BF%9B%E9%98%B6%EF%BC%89">3. 静态库封装（进阶）</a><a href="#%E5%9B%9B%E3%80%81%E5%85%B3%E9%94%AE%E8%A6%81%E7%82%B9%E6%80%BB%E7%BB%93">四、关键要点总结</a><a href="#%E4%BA%94-tips">五.tips</a></nav></details><div class="reading-tools"><div class="tags-line"><a href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a><a href="/tags/C%E8%AF%AD%E8%A8%80/"># C语言</a></div><a class="back-top" href="#main"><svg class="glyph" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M4 11l8-8 8 8"></path></svg> 回到开头</a></div></aside><div class="story-column"><article id="board" class="entry-content"><h2 id="一、函数定义与声明">一、函数定义与声明</h2>
+<h3 id="1-函数定义">1. 函数定义</h3>
+<p>函数定义是函数功能的具体实现，包含完整的实现逻辑。其语法结构如下：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#6A737D">// 函数定义示例</span></span>
+<span class="line"><span style="color:#F97583">int</span><span style="color:#B392F0"> sum</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">int</span><span style="color:#FFAB70"> a</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">int</span><span style="color:#FFAB70"> b</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">    int</span><span style="color:#E1E4E8"> result </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> a </span><span style="color:#F97583">+</span><span style="color:#E1E4E8"> b;</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> result;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<table tabindex="0">
 <thead>
 <tr>
 <th>组成部分</th>
 <th>说明</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>返回类型</strong></td>
 <td>函数返回值的类型（如 <code>void</code> 表示无返回值）</td>
 </tr>
@@ -367,11 +36,14 @@
 <td><strong>函数体</strong></td>
 <td>包含具体实现逻辑的代码块</td>
 </tr>
-</tbody></table>
-<h3 id="2-函数声明"><a href="#2-函数声明" class="headerlink" title="2. 函数声明"></a>2. 函数声明</h3><p>函数声明是编译器识别函数的接口规范，一般置于调用代码之前：</p>
-<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">// 函数声明示例</span><br><span class="hljs-type">int</span> <span class="hljs-title function_">sum</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span>;  <span class="hljs-comment">// 注意结尾分号</span><br></code></pre></td></tr></table></figure>
-
-<h4 id="声明与定义对比"><a href="#声明与定义对比" class="headerlink" title="声明与定义对比"></a>声明与定义对比</h4><table>
+</tbody>
+</table>
+<h3 id="2-函数声明">2. 函数声明</h3>
+<p>函数声明是编译器识别函数的接口规范，一般置于调用代码之前：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#6A737D">// 函数声明示例</span></span>
+<span class="line"><span style="color:#F97583">int</span><span style="color:#B392F0"> sum</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">int</span><span style="color:#FFAB70"> a</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">int</span><span style="color:#FFAB70"> b</span><span style="color:#E1E4E8">);</span><span style="color:#6A737D">  // 注意结尾分号</span></span></code></pre>
+<h4 id="声明与定义对比">声明与定义对比</h4>
+<table tabindex="0">
 <thead>
 <tr>
 <th>特性</th>
@@ -379,7 +51,8 @@
 <th>函数定义</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td><strong>实现代码</strong></td>
 <td>无函数体</td>
 <td>必须包含函数体</td>
@@ -394,61 +67,114 @@
 <td>可多次声明（需保持一致）</td>
 <td>只能定义一次</td>
 </tr>
-</tbody></table>
+</tbody>
+</table>
 <blockquote>
 <p><strong>最佳实践</strong>：建议将函数声明集中放置在头文件（.h）中，函数定义放在源文件（.c）中</p>
 </blockquote>
 <hr>
-<h2 id="二、作用域规则"><a href="#二、作用域规则" class="headerlink" title="二、作用域规则"></a>二、作用域规则</h2><h3 id="1-全局作用域"><a href="#1-全局作用域" class="headerlink" title="1. 全局作用域"></a>1. 全局作用域</h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">int</span> global_var = <span class="hljs-number">100</span>;  <span class="hljs-comment">// 全局变量</span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">func</span><span class="hljs-params">()</span> &#123;<br>    global_var += <span class="hljs-number">10</span>;  <span class="hljs-comment">// 可访问</span><br>&#125;<br><br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span> &#123;<br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>, global_var);  <span class="hljs-comment">// 输出 100</span><br>    func();<br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>, global_var);  <span class="hljs-comment">// 输出 110</span><br>&#125;<br></code></pre></td></tr></table></figure>
+<h2 id="二、作用域规则">二、作用域规则</h2>
+<h3 id="1-全局作用域">1. 全局作用域</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#F97583">int</span><span style="color:#E1E4E8"> global_var </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 100</span><span style="color:#E1E4E8">;</span><span style="color:#6A737D">  // 全局变量</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> func</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#E1E4E8">    global_var </span><span style="color:#F97583">+=</span><span style="color:#79B8FF"> 10</span><span style="color:#E1E4E8">;</span><span style="color:#6A737D">  // 可访问</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">int</span><span style="color:#B392F0"> main</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#B392F0">    printf</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">, global_var);</span><span style="color:#6A737D">  // 输出 100</span></span>
+<span class="line"><span style="color:#B392F0">    func</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">    printf</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">, global_var);</span><span style="color:#6A737D">  // 输出 110</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
 <ul>
 <li><strong>范围</strong>：从定义位置到文件结束</li>
 <li><strong>生命周期</strong>：程序运行期间持续存在</li>
 <li><strong>注意</strong>：慎用全局变量，易引发命名冲突</li>
 </ul>
-<h3 id="2-局部作用域"><a href="#2-局部作用域" class="headerlink" title="2. 局部作用域"></a>2. 局部作用域</h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">demo</span><span class="hljs-params">()</span> &#123;<br>    <span class="hljs-type">int</span> local_var = <span class="hljs-number">5</span>;  <span class="hljs-comment">// 局部变量</span><br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>, local_var);  <span class="hljs-comment">// 有效</span><br>&#125;<br><br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span> &#123;<br>    <span class="hljs-comment">// printf(&quot;%d&quot;, local_var);  // 编译错误：无法访问</span><br>&#125;<br></code></pre></td></tr></table></figure>
+<h3 id="2-局部作用域">2. 局部作用域</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> demo</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#F97583">    int</span><span style="color:#E1E4E8"> local_var </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 5</span><span style="color:#E1E4E8">;</span><span style="color:#6A737D">  // 局部变量</span></span>
+<span class="line"><span style="color:#B392F0">    printf</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">, local_var);</span><span style="color:#6A737D">  // 有效</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">int</span><span style="color:#B392F0"> main</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#6A737D">    // printf("%d", local_var);  // 编译错误：无法访问</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
 <ul>
 <li><strong>范围</strong>：所在函数内部</li>
 <li><strong>生命周期</strong>：函数调用期间存在</li>
 </ul>
-<h3 id="3-块作用域"><a href="#3-块作用域" class="headerlink" title="3. 块作用域"></a>3. 块作用域</h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-type">void</span> <span class="hljs-title function_">block_demo</span><span class="hljs-params">()</span> &#123;<br>    &#123;<br>        <span class="hljs-type">int</span> block_var = <span class="hljs-number">20</span>;  <span class="hljs-comment">// 块变量</span><br>        <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d&quot;</span>, block_var);  <span class="hljs-comment">// 有效</span><br>    &#125;<br>    <span class="hljs-comment">// printf(&quot;%d&quot;, block_var);  // 编译错误：超出作用域</span><br>&#125;<br></code></pre></td></tr></table></figure>
+<h3 id="3-块作用域">3. 块作用域</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#F97583">void</span><span style="color:#B392F0"> block_demo</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#F97583">        int</span><span style="color:#E1E4E8"> block_var </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 20</span><span style="color:#E1E4E8">;</span><span style="color:#6A737D">  // 块变量</span></span>
+<span class="line"><span style="color:#B392F0">        printf</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">, block_var);</span><span style="color:#6A737D">  // 有效</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#6A737D">    // printf("%d", block_var);  // 编译错误：超出作用域</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
 <ul>
-<li><strong>范围</strong>：所在代码块（<code>&#123;&#125;</code> 包裹的区域）</li>
+<li><strong>范围</strong>：所在代码块（<code>{}</code> 包裹的区域）</li>
 <li><strong>典型应用</strong>：循环控制变量、条件语句中的临时变量</li>
 </ul>
 <hr>
-<h2 id="三、模块化开发实践"><a href="#三、模块化开发实践" class="headerlink" title="三、模块化开发实践"></a>三、模块化开发实践</h2><h3 id="1-工程结构建议"><a href="#1-工程结构建议" class="headerlink" title="1. 工程结构建议"></a>1. 工程结构建议</h3><figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs stylus">project/<br>├── <span class="hljs-selector-tag">main</span><span class="hljs-selector-class">.c</span><br>├── math_utils<span class="hljs-selector-class">.h</span>  <span class="hljs-comment">// 函数声明</span><br>└── math_utils<span class="hljs-selector-class">.c</span>  <span class="hljs-comment">// 函数实现</span><br></code></pre></td></tr></table></figure>
-
-<h3 id="2-操作步骤"><a href="#2-操作步骤" class="headerlink" title="2. 操作步骤"></a>2. 操作步骤</h3><ol>
+<h2 id="三、模块化开发实践">三、模块化开发实践</h2>
+<h3 id="1-工程结构建议">1. 工程结构建议</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>project/</span></span>
+<span class="line"><span>├── main.c</span></span>
+<span class="line"><span>├── math_utils.h  // 函数声明</span></span>
+<span class="line"><span>└── math_utils.c  // 函数实现</span></span></code></pre>
+<h3 id="2-操作步骤">2. 操作步骤</h3>
+<ol>
 <li><strong>创建头文件</strong>（math_utils.h）</li>
 </ol>
-<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">// 加法函数声明</span><br><span class="hljs-type">int</span> <span class="hljs-title function_">add</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span>;<br></code></pre></td></tr></table></figure>
-
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#6A737D">// 加法函数声明</span></span>
+<span class="line"><span style="color:#F97583">int</span><span style="color:#B392F0"> add</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">int</span><span style="color:#FFAB70"> a</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">int</span><span style="color:#FFAB70"> b</span><span style="color:#E1E4E8">);</span></span></code></pre>
 <ol start="2">
 <li><strong>实现源文件</strong>（math_utils.c）</li>
 </ol>
-<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;math_utils.h&quot;</span></span><br><br><span class="hljs-type">int</span> <span class="hljs-title function_">add</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span> &#123;<br>    <span class="hljs-keyword">return</span> a + b;<br>&#125;<br></code></pre></td></tr></table></figure>
-
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#F97583">#include</span><span style="color:#9ECBFF"> "math_utils.h"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">int</span><span style="color:#B392F0"> add</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">int</span><span style="color:#FFAB70"> a</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">int</span><span style="color:#FFAB70"> b</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> a </span><span style="color:#F97583">+</span><span style="color:#E1E4E8"> b;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
 <ol start="3">
 <li><strong>主程序调用</strong></li>
 </ol>
-<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;stdio.h&gt;</span></span><br><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&quot;math_utils.h&quot;</span>  <span class="hljs-comment">// 包含自定义头文件</span></span><br><br><span class="hljs-type">int</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span> &#123;<br>    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;Sum: %d&quot;</span>, add(<span class="hljs-number">3</span>, <span class="hljs-number">5</span>));  <span class="hljs-comment">// 输出 8</span><br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<h3 id="3-静态库封装（进阶）"><a href="#3-静态库封装（进阶）" class="headerlink" title="3. 静态库封装（进阶）"></a>3. 静态库封装（进阶）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 编译为目标文件</span><br>gcc -c math_utils.c -o math_utils.o<br><br><span class="hljs-comment"># 打包为静态库</span><br>ar rcs libmath.a math_utils.o<br><br><span class="hljs-comment"># 使用静态库</span><br>gcc main.c -L. -lmath -o program<br></code></pre></td></tr></table></figure>
-
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#F97583">#include</span><span style="color:#9ECBFF"> &lt;stdio.h&gt;</span></span>
+<span class="line"><span style="color:#F97583">#include</span><span style="color:#9ECBFF"> "math_utils.h"</span><span style="color:#6A737D">  // 包含自定义头文件</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">int</span><span style="color:#B392F0"> main</span><span style="color:#E1E4E8">() {</span></span>
+<span class="line"><span style="color:#B392F0">    printf</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"Sum: </span><span style="color:#79B8FF">%d</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">, </span><span style="color:#B392F0">add</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">5</span><span style="color:#E1E4E8">));</span><span style="color:#6A737D">  // 输出 8</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="3-静态库封装（进阶）">3. 静态库封装（进阶）</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D"># 编译为目标文件</span></span>
+<span class="line"><span style="color:#B392F0">gcc</span><span style="color:#79B8FF"> -c</span><span style="color:#9ECBFF"> math_utils.c</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> math_utils.o</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># 打包为静态库</span></span>
+<span class="line"><span style="color:#B392F0">ar</span><span style="color:#9ECBFF"> rcs</span><span style="color:#9ECBFF"> libmath.a</span><span style="color:#9ECBFF"> math_utils.o</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># 使用静态库</span></span>
+<span class="line"><span style="color:#B392F0">gcc</span><span style="color:#9ECBFF"> main.c</span><span style="color:#79B8FF"> -L.</span><span style="color:#79B8FF"> -lmath</span><span style="color:#79B8FF"> -o</span><span style="color:#9ECBFF"> program</span></span></code></pre>
 <blockquote>
 <p><strong>代码保护策略</strong>：通过静态库（.a文件）分发代码，既保证功能可用性，又隐藏具体实现细节。商业软件常用此方式保护核心算法。</p>
 </blockquote>
 <hr>
-<h2 id="四、关键要点总结"><a href="#四、关键要点总结" class="headerlink" title="四、关键要点总结"></a>四、关键要点总结</h2><ol>
-<li><p><strong>函数规范</strong></p>
+<h2 id="四、关键要点总结">四、关键要点总结</h2>
+<ol>
+<li>
+<p><strong>函数规范</strong></p>
 <ul>
 <li>先声明后使用</li>
 <li>声明与定义需严格匹配参数和返回类型</li>
 </ul>
 </li>
-<li><p><strong>作用域优先级</strong><br><code>局部变量 &gt; 块变量 &gt; 全局变量</code></p>
+<li>
+<p><strong>作用域优先级</strong>
+<code>局部变量 &gt; 块变量 &gt; 全局变量</code></p>
 </li>
-<li><p><strong>工程化建议</strong></p>
+<li>
+<p><strong>工程化建议</strong></p>
 <ul>
 <li>功能模块采用「.h声明 + .c实现」的分割方式</li>
 <li>通过静态库保护核心代码</li>
@@ -456,440 +182,16 @@
 </ul>
 </li>
 </ol>
-<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">// 头文件保护示例</span><br><span class="hljs-meta">#<span class="hljs-keyword">ifndef</span> MATH_UTILS_H</span><br><span class="hljs-meta">#<span class="hljs-keyword">define</span> MATH_UTILS_H</span><br><br><span class="hljs-comment">/* 函数声明区 */</span><br><br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br></code></pre></td></tr></table></figure>
-
-<h2 id="五-tips"><a href="#五-tips" class="headerlink" title="五.tips"></a>五.tips</h2><p>文件可以模块化的编写，针对每一个功能可以有相对应的函数，函数的定义可以新建.c文件，函数声明可以新建.h文件，这样方便管理，也方便调用。当在主文件想调用该函数时，要像调用库函数一样调用，即<code>#include &quot;函数声明.h&quot;</code>，然后就可以像调用库函数一样调用函数了。<br>例如我想实现相加的功能，可以新建一个add.c文件，里面实现相加功能。然后新建一个add.h文件，里面实现相加函数的声明和一些注释（用法，功能）。这样在主文件中就可以像调用库函数一样调用函数了。<strong>注意</strong>引入是<code>#include &quot;函数声明.h&quot;</code>而不是<code>#include &lt;stdio.h&gt;</code>这样。<br>静态库可以将实现相加功能的add.c文件里的代码隐藏看不见，如果你想调用这个函数，只需要在主文件中引入这个静态库即可，不需要将add.c文件里的代码暴露出来。<br>所以大佬程序员可以将函数声明即.h文件写好，然后新建一个.c文件，将函数实现写好，最后将.c文件编译成静态库，这样别人在调用你的函数时，只需要引入你的静态库即可，不需要知道你的函数实现。引入的话就是在你的主文件中引入静态库即<code>#pragma comment(lib, “MyLib.lib”)</code>。这样就可以买代码给客户了，客户只需要引入你的静态库即可，不需要知道你的函数实现，这样就可以保护你的代码了。</p>
-
-                
-              </div>
-            
-            <hr/>
-            <div>
-              <div class="post-metas my-3">
-  
-    <div class="post-meta mr-3 d-flex align-items-center">
-      <i class="iconfont icon-category"></i>
-      
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" class="category-chain-item">学习笔记</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-    </div>
-  
-  
-    <div class="post-meta">
-      <i class="iconfont icon-tags"></i>
-      
-        <a href="/tags/C%E8%AF%AD%E8%A8%80/" class="print-no-link">#C语言</a>
-      
-    </div>
-  
-</div>
-
-
-              
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>C语言函数及模块化开发实践</div>
-      <div>https://l0x0hhh.github.io/2025/02/19/study/</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>鎏灏</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2025年2月19日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
-
-              
-                <div class="post-prevnext my-3">
-                  <article class="post-prev col-6">
-                    
-                    
-                      <a href="/2025/02/20/c%E5%88%86%E6%94%AF%E5%BE%AA%E7%8E%AF/" title="C分支循环">
-                        <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">C分支循环</span>
-                        <span class="visible-mobile">上一篇</span>
-                      </a>
-                    
-                  </article>
-                  <article class="post-next col-6">
-                    
-                    
-                      <a href="/2025/02/18/computer/" title="计算机简史：当人类教会石头思考">
-                        <span class="hidden-mobile">计算机简史：当人类教会石头思考</span>
-                        <span class="visible-mobile">下一篇</span>
-                        <i class="iconfont icon-arrowright"></i>
-                      </a>
-                    
-                  </article>
-                </div>
-              
-            </div>
-
-            
-  
-  
-    <article id="comments" lazyload>
-      
-  <div id="valine"></div>
-  <script type="text/javascript">
-    Fluid.utils.loadComments('#valine', function() {
-      Fluid.utils.createScript('https://lib.baomitu.com/valine/1.5.1/Valine.min.js', function() {
-        var options = Object.assign(
-          {"appId":"qUomcK7TYGkdfl7MJY06WQyE-MdYXbMMI","appKey":"0XVVojD2eMMwUk7ET1QbLFOd","path":"window.location.pathname","placeholder":null,"avatar":"retro","meta":["nick","mail","link"],"requiredFields":[],"pageSize":10,"lang":"zh-CN","highlight":false,"recordIP":false,"serverURLs":"https://quomck7t.api.lncldglobal.com","emojiCDN":null,"emojiMaps":null,"enableQQ":false},
-          {
-            el: "#valine",
-            path: window.location.pathname
-          }
-        )
-        new Valine(options);
-        Fluid.utils.waitElementVisible('#valine .vcontent', () => {
-          var imgSelector = '#valine .vcontent img:not(.vemoji)';
-          Fluid.plugins.imageCaption(imgSelector);
-          Fluid.plugins.fancyBox(imgSelector);
-        })
-      });
-    });
-  </script>
-  <noscript>Please enable JavaScript to view the comments</noscript>
-
-
-    </article>
-  
-
-
-          </article>
-        </div>
-      </div>
-    </div>
-
-    <div class="side-col d-none d-lg-block col-lg-2">
-      
-  <aside class="sidebar" style="margin-left: -1rem">
-    <div id="toc">
-  <p class="toc-header">
-    <i class="iconfont icon-list"></i>
-    <span>目录</span>
-  </p>
-  <div class="toc-body" id="toc-body"></div>
-</div>
-
-
-
-  </aside>
-
-
-    </div>
-  </div>
-</div>
-
-
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-
-
-
-
-    
-
-    
-      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-      </a>
-    
-
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-    
-
-    
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-  
-    <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> <div class="statistics"> <a target="_blank" rel="noopener" href="https://developer.hitokoto.cn/" id="hitokoto_text"><span id="hitokoto"></span></a> <script src="https://v1.hitokoto.cn/?c=h&c=i&c=k&encode=js&select=%23hitokoto" defer></script> </div> <!-- 博客上线天数 --> <div> <span id="timeDate">载入天数...</span> <span id="times">载入时分秒...</span> <script src="/js/duration.js"></script> </div> 
-    </div>
-  
-  
-    <div class="statistics">
-  
-  
-
-  
-    
-      <span id="busuanzi_container_site_pv" style="display: none">
-        总访问量 
-        <span id="busuanzi_value_site_pv"></span>
-         次
-      </span>
-    
-    
-      <span id="busuanzi_container_site_uv" style="display: none">
-        总访客数 
-        <span id="busuanzi_value_site_uv"></span>
-         人
-      </span>
-    
-    
-
-  
-
-</div>
-
-  
-  
-</div>
-<!-- 鼠标点击特效 -->
-<canvas class="fireworks" style="position:fixed;left:0;top:0;z-index:99999999;pointer-events:none;"></canvas>
-<script src="/js/anime.min.js"></script>
-<script src="/js/fireworks.js"></script>
-  </footer>
-
-  <!-- Scripts -->
-  
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-      (function (window, document) {
-          var typing = Fluid.plugins.typing;
-          var subtitle = document.getElementById('subtitle');
-          if (!subtitle || !typing) {
-              return;
-          }
-          var text = subtitle.getAttribute('data-typed-text');
-          
-          typing(text);
-          
-      })(window, document);
-  </script>
- 
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
-    var toc = jQuery('#toc');
-    if (toc.length === 0 || !window.tocbot) { return; }
-    var boardCtn = jQuery('#board-ctn');
-    var boardTop = boardCtn.offset().top;
-
-    window.tocbot.init(Object.assign({
-      tocSelector     : '#toc-body',
-      contentSelector : '.markdown-body',
-      linkClass       : 'tocbot-link',
-      activeLinkClass : 'tocbot-active-link',
-      listClass       : 'tocbot-list',
-      isCollapsedClass: 'tocbot-is-collapsed',
-      collapsibleClass: 'tocbot-is-collapsible',
-      scrollSmooth    : true,
-      includeTitleTags: true,
-      headingsOffset  : -boardTop,
-    }, CONFIG.toc));
-    if (toc.find('.toc-list-item').length > 0) {
-      toc.css('visibility', 'visible');
-    }
-
-    Fluid.events.registerRefreshCallback(function() {
-      if ('tocbot' in window) {
-        tocbot.refresh();
-        var toc = jQuery('#toc');
-        if (toc.length === 0 || !tocbot) {
-          return;
-        }
-        if (toc.find('.toc-list-item').length > 0) {
-          toc.css('visibility', 'visible');
-        }
-      }
-    });
-  });
-</script>
-
-
-  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
-
-  <script>Fluid.plugins.codeWidget();</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
-    window.anchors.options = {
-      placement: CONFIG.anchorjs.placement,
-      visible  : CONFIG.anchorjs.visible
-    };
-    if (CONFIG.anchorjs.icon) {
-      window.anchors.options.icon = CONFIG.anchorjs.icon;
-    }
-    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
-    var res = [];
-    for (var item of el) {
-      res.push('.markdown-body > ' + item.trim());
-    }
-    if (CONFIG.anchorjs.placement === 'left') {
-      window.anchors.options.class = 'anchorjs-link-left';
-    }
-    window.anchors.add(res.join(', '));
-
-    Fluid.events.registerRefreshCallback(function() {
-      if ('anchors' in window) {
-        anchors.removeAll();
-        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
-        var res = [];
-        for (var item of el) {
-          res.push('.markdown-body > ' + item.trim());
-        }
-        if (CONFIG.anchorjs.placement === 'left') {
-          anchors.options.class = 'anchorjs-link-left';
-        }
-        anchors.add(res.join(', '));
-      }
-    });
-  });
-</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
-    Fluid.plugins.fancyBox();
-  });
-</script>
-
-
-  <script>Fluid.plugins.imageCaption();</script>
-
-  <script  src="/js/local-search.js" ></script>
-
-  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
-
-
-
-
-  
-<script src="/js/cs.js"></script>
-
-
-
-<!-- 主题的启动项，将它保持在最底部 -->
-<!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
-
-
-  
-
-  <noscript>
-    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
-  </noscript>
-</body>
-</html>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c"><code><span class="line"><span style="color:#6A737D">// 头文件保护示例</span></span>
+<span class="line"><span style="color:#F97583">#ifndef</span><span style="color:#B392F0"> MATH_UTILS_H</span></span>
+<span class="line"><span style="color:#F97583">#define</span><span style="color:#B392F0"> MATH_UTILS_H</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* 函数声明区 */</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">#endif</span></span></code></pre>
+<h2 id="五-tips">五.tips</h2>
+<p>文件可以模块化的编写，针对每一个功能可以有相对应的函数，函数的定义可以新建.c文件，函数声明可以新建.h文件，这样方便管理，也方便调用。当在主文件想调用该函数时，要像调用库函数一样调用，即<code>#include "函数声明.h"</code>，然后就可以像调用库函数一样调用函数了。
+例如我想实现相加的功能，可以新建一个add.c文件，里面实现相加功能。然后新建一个add.h文件，里面实现相加函数的声明和一些注释（用法，功能）。这样在主文件中就可以像调用库函数一样调用函数了。<strong>注意</strong>引入是<code>#include "函数声明.h"</code>而不是<code>#include &lt;stdio.h&gt;</code>这样。
+静态库可以将实现相加功能的add.c文件里的代码隐藏看不见，如果你想调用这个函数，只需要在主文件中引入这个静态库即可，不需要将add.c文件里的代码暴露出来。
+所以大佬程序员可以将函数声明即.h文件写好，然后新建一个.c文件，将函数实现写好，最后将.c文件编译成静态库，这样别人在调用你的函数时，只需要引入你的静态库即可，不需要知道你的函数实现。引入的话就是在你的主文件中引入静态库即<code>#pragma comment(lib, “MyLib.lib”)</code>。这样就可以买代码给客户了，客户只需要引入你的静态库即可，不需要知道你的函数实现，这样就可以保护你的代码了。</p>
+</article><div class="article-footer"><div>鎏灏 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 <svg class="glyph" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><a class="back-top" href="#main"><svg class="glyph" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M4 11l8-8 8 8"></path></svg> 回到开头</a></div><nav class="next-story" aria-label="相邻文章"><a href="/2025/02/20/c%E5%88%86%E6%94%AF%E5%BE%AA%E7%8E%AF/"><span><svg class="glyph" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"></path></svg> 更新一篇</span>C分支循环</a><a href="/2025/02/18/computer/"><span>更早一篇 <svg class="glyph" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></span>计算机简史：当人类教会石头思考</a></nav><section class="post-comments" aria-label="文章评论" data-article-path="2025/02/19/study" data-astro-cid-q6k6st6t><header data-astro-cid-q6k6st6t><h2 data-astro-cid-q6k6st6t>文章评论</h2><span data-astro-cid-q6k6st6t>评论暂未开放</span></header></section><script type="module" src="/_astro/PostComments.astro_astro_type_script_index_0_lang.BTbHTIFU.js"></script></div></div></main><footer class="page-end"><a href="/">© 2026 晚鲸</a><a href="/rss.xml">RSS <svg class="glyph" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10M6 18a1 1 0 1 1-2 0 1 1 0 1 1 2 0"></path></svg></a></footer><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="1lmQgt" prefix="r1" component-url="/_astro/MusicRoom.BpS_-_p0.js" component-export="default" renderer-url="/_astro/client.BqAL8Wt4.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;aurora-music&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;MusicRoom&quot;,&quot;value&quot;:true}" data-astro-transition-persist="aurora-music" await-children><dialog class="music-room" aria-label="音乐播放器"></dialog><!--astro:end--></astro-island><div role="status" class="notice" id="notice"></div><div class="ruler" aria-hidden="true"></div></body></html><script type="module">var e;async function t(e,t){try{await navigator.clipboard.writeText(e),window.meetToast?.(t)}catch{window.meetToast?.(`浏览器未允许复制，请手动选取。`)}}function n(){let n=document.querySelector(`.entry-content`);if(!n||n.dataset.bound)return;n.dataset.bound=`1`,e?.abort(),e=new AbortController;let{signal:r}=e,i=document.querySelector(`.reading-progress`),a=document.querySelector(`.table-contents`),o=Array.from(document.querySelectorAll(`.table-contents a`)),s=o.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))),c=matchMedia(`(width < 1160px)`);function l(){a&&(a.open=!c.matches)}l(),c.addEventListener(`change`,l,{signal:r}),o.forEach(e=>e.addEventListener(`click`,()=>{c.matches&&l()}));let u=-2;function d(){let e=n.getBoundingClientRect().bottom-window.innerHeight,t=scrollY+e;i.style.transform=`scaleX(`+(t>0?Math.min(1,Math.max(0,scrollY/t)):1)+`)`;let r=-1;for(let e=0;e<s.length;e++){let t=s[e];t&&t.getBoundingClientRect().top<=104&&(r=e)}if(u===r)return;u=r,o.forEach((e,t)=>{t===r?e.setAttribute(`aria-current`,`location`):e.removeAttribute(`aria-current`)});let l=o[r];if(l&&a&&!c.matches){let e=l.parentElement,t=l.getBoundingClientRect(),n=e.getBoundingClientRect();(t.bottom>n.bottom||t.top<n.top)&&(e.scrollTop+=t.top-n.top-n.height/3)}}d(),window.addEventListener(`scroll`,d,{passive:!0,signal:r}),window.addEventListener(`resize`,d,{signal:r}),document.fonts.ready.then(()=>{r.aborted||d()}),document.querySelector(`#copy-link`)?.addEventListener(`click`,()=>t(location.href,`已复制文章链接`));for(let e of n.querySelectorAll(`pre`)){let n=document.createElement(`div`);n.className=`snippet`,e.before(n);let r=document.createElement(`button`);r.type=`button`,r.textContent=`复制`,r.setAttribute(`aria-label`,`复制代码`),r.addEventListener(`click`,()=>t(e.innerText,`代码已复制`)),n.append(e,r)}}document.addEventListener(`astro:before-swap`,()=>e?.abort()),document.addEventListener(`astro:page-load`,n),n();</script>

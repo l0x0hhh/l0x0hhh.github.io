@@ -1,878 +1,132 @@
-
-
-<!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
-
-
-
-<head><!-- hexo injector head_begin start --><link rel="stylesheet" href="/css/my-avatar.css"><!-- hexo injector head_begin end -->
-  <meta charset="UTF-8">
-
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
-  
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  
-  <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="鎏灏">
-  <meta name="keywords" content="奇思妙想">
-  
-    <meta name="description" content="C 语言 原码反码补码总结">
-<meta property="og:type" content="article">
-<meta property="og:title" content="原码、反码、补码：计算机中的&quot;数学魔术&quot;">
-<meta property="og:url" content="https://l0x0hhh.github.io/2025/03/06/c%E5%8E%9F%E7%A0%81%E5%8F%8D%E7%A0%81%E8%A1%A5%E7%A0%81/index.html">
-<meta property="og:site_name" content="Aurora">
-<meta property="og:description" content="C 语言 原码反码补码总结">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2025-03-06T07:02:42.000Z">
-<meta property="article:modified_time" content="2025-03-06T07:04:16.718Z">
-<meta property="article:author" content="鎏灏">
-<meta property="article:tag" content="C语言">
-<meta name="twitter:card" content="summary_large_image">
-  
-  
-    <meta name="referrer" content="no-referrer-when-downgrade">
-  
-  
-  <title>原码、反码、补码：计算机中的&#34;数学魔术&#34; - Aurora</title>
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
-
-
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
-
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
-
-
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-
-  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
-  
-    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
-  
-
-
-
-
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"l0x0hhh.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":60,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":"❡"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
-
-    if (CONFIG.web_analytics.follow_dnt) {
-      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
-    }
-  </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-
-
-  
-<meta name="generator" content="Hexo 7.3.0"></head>
-
-
-<body>
-  
-
-  <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>晚鲸</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/" target="_self">
-                <i class="iconfont icon-home-fill"></i>
-                <span>首页</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>归档</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/categories/" target="_self">
-                <i class="iconfont icon-category-fill"></i>
-                <span>分类</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/tags/" target="_self">
-                <i class="iconfont icon-tags-fill"></i>
-                <span>标签</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/links/" target="_self">
-                <i class="iconfont icon-link-fill"></i>
-                <span>友链</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="https://gitee.com/" target="_self">
-                <i class="iconfont icon-gitee-fill"></i>
-                <span>gitee</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="https://github.com/" target="_self">
-                <i class="iconfont icon-github-fill"></i>
-                <span>github</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/" target="_self">
-                <i class="iconfont icon-user-fill"></i>
-                <span>关于</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-</nav>
-
-  
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="原码、反码、补码：计算机中的&#34;数学魔术&#34;"></span>
-          
-        </div>
-
-        
-          
-  <div class="mt-3">
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-author" aria-hidden="true"></i>
-        鎏灏
-      </span>
-    
-    
-      <span class="post-meta">
-        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
-        <time datetime="2025-03-06 15:02" pubdate>
-          2025年3月6日 下午
-        </time>
-      </span>
-    
-  </div>
-
-  <div class="mt-1">
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-chart"></i>
-        
-          780 字
-        
-      </span>
-    
-
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-clock-fill"></i>
-        
-        
-        
-          7 分钟
-        
-      </span>
-    
-
-    
-    
-      
-        <span id="busuanzi_container_page_pv" style="display: none">
-          <i class="iconfont icon-eye" aria-hidden="true"></i>
-          <span id="busuanzi_value_page_pv"></span> 次
-        </span>
-        
-
-      
-    
-  </div>
-
-
-        
-      </div>
-
-      
-    </div>
-  </div>
-</div>
-
-</div>
-
-  </header>
-
-  <main>
-    
-      
-
-<div class="container-fluid nopadding-x">
-  <div class="row nomargin-x">
-    <div class="side-col d-none d-lg-block col-lg-2">
-      
-
-    </div>
-
-    <div class="col-lg-8 nopadding-x-md">
-      <div class="container nopadding-x-md" id="board-ctn">
-        <div id="board">
-          <article class="post-content mx-auto">
-            <h1 id="seo-header">原码、反码、补码：计算机中的&#34;数学魔术&#34;</h1>
-            
-            
-              <div class="markdown-body">
-                
-                <h4 id="引子：为什么需要补码？"><a href="#引子：为什么需要补码？" class="headerlink" title="引子：为什么需要补码？"></a><strong>引子：为什么需要补码？</strong></h4><p>假设你有一个老式温度计，刻度从-10°C到+30°C。如果只能使用正数表示，你会如何记录零下的温度？这就像计算机面临的困境：它只能处理0和1，却要表示正负数并正确运算。原码、反码、补码正是解决这一问题的精妙方案。</p>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><meta name="description" content="C 语言 原码反码补码总结"><meta name="generator" content="Astro v7.5.3"><meta property="og:title" content="原码、反码、补码：计算机中的&quot;数学魔术&quot; · Aurora"><meta property="og:description" content="C 语言 原码反码补码总结"><meta property="og:image" content="https://l0x0hhh.github.io/images/whales-large.webp"><link rel="icon" href="/assets/sign.svg" type="image/svg+xml"><link rel="canonical" href="https://l0x0hhh.github.io/2025/03/06/c%E5%8E%9F%E7%A0%81%E5%8F%8D%E7%A0%81%E8%A1%A5%E7%A0%81/"><link rel="alternate" type="application/rss+xml" title="Aurora 文章订阅" href="/rss.xml"><link rel="preload" as="font" type="font/woff" href="/fonts/writing.woff" crossorigin="anonymous"><link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader.woff2" crossorigin="anonymous"><title>原码、反码、补码：计算机中的&quot;数学魔术&quot; · Aurora</title><script>
+    /* 同步应用访客选择，避免首页先闪过默认主题。 */
+    try {
+      const theme=localStorage.getItem('meet.theme')
+      if (['day','paper','night','blueprint'].includes(theme)) document.documentElement.dataset.theme=theme
+    } catch {}
+  </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CRptGS2k.js"></script><script src="/assets/night-radio.js" defer></script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.C-7ZwhEC.js"></script><link rel="stylesheet" href="/_astro/Base.DboQJ4lm.css"><link rel="stylesheet" href="/_astro/_..Cc-NyQy9.css"><link rel="stylesheet" href="/_astro/pages.Cq335Zt_.css"></head><body class="reading-view"><a href="#main" class="skip">跳到正文</a><div class="graph-paper" aria-hidden="true"></div><div class="mobile-header"><a href="/" class="wordmark"><svg class="glyph" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17 6 6l5 7 8-7-3 11M4 20q6-3 14-1M20 2v4m-2-2h4"></path></svg>Aurora</a><div><button class="listen" data-music-room aria-label="打开播放器" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12 M9 17c0 4-6 5-6 1s6-4 6-1 M20 15c0 4-6 5-6 1s6-4 6-1"></path></svg></button><button class="color-toggle" aria-label="主题选择"><svg class="glyph" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"></path></svg></button><button id="menu-toggle" aria-label="打开导航" aria-expanded="false" aria-controls="site-nav"><svg class="glyph" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button></div></div><nav class="dock" id="site-nav" aria-label="站点导航"><a href="/" aria-label="首页" data-tip="首页" class="logo"><svg class="glyph" aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17 6 6l5 7 8-7-3 11M4 20q6-3 14-1M20 2v4m-2-2h4"></path></svg><span>首页</span></a><a href="/blog/" aria-label="文章" data-tip="文章" aria-current="page"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q6.5 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"></path></svg><span>文章</span></a><a href="/photos/" aria-label="相册" data-tip="相册"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l1.5-3h7L17 7h4q1 0 1 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9q0-2 1-2M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"></path></svg><span>相册</span></a><a href="/projects/" aria-label="作品" data-tip="作品"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg><span>作品</span></a><a href="/archives/" aria-label="归档" data-tip="归档"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v5H3zM5 9v10q0 1 1 1h12q1 0 1-1V9M10 13h4"></path></svg><span>归档</span></a><a href="/links/" aria-label="友链" data-tip="友链"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 14.5 5-5M7 12l-2.4 2.4a4.3 4.3 0 0 0 6 6l3.1-3.1a4.3 4.3 0 0 0-.1-6.2m3.4.9 2.4-2.4a4.3 4.3 0 0 0-6-6l-3.1 3.1a4.3 4.3 0 0 0 .1 6.2"></path></svg><span>友链</span></a><a href="/about/" aria-label="关于" data-tip="关于"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 7a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 0 1 8.4 0M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg><span>关于</span></a><div class="divider"></div><button class="listen" data-music-room aria-label="打开播放器" aria-haspopup="dialog" data-tip="打开播放器"><svg class="glyph" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12 M9 17c0 4-6 5-6 1s6-4 6-1 M20 15c0 4-6 5-6 1s6-4 6-1"></path></svg></button></nav><aside class="palette" aria-label="页面外观"><div class="swatches"><button aria-label="夜色主题" data-tip="夜色" data-color="night"><span></span></button><button aria-label="晨光主题" data-tip="晨光" data-color="day"><span></span></button><button aria-label="手稿主题" data-tip="手稿" data-color="paper"><span></span></button><button aria-label="蓝图主题" data-tip="蓝图" data-color="blueprint"><span></span></button></div></aside><main id="main" class="page-shell"><div class="reading-progress" aria-hidden="true"></div><div class="post-heading" id="seo-header"><a class="backlink" href="/blog/"><svg class="glyph" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"></path></svg> 所有文章</a><h1>原码、反码、补码：计算机中的&quot;数学魔术&quot;</h1><div class="byline"><a href="/about/"><img src="/images/avatar.webp" alt="" width="26" height="26"> 鎏灏</a><time datetime="2025-03-06T15:02:42+08:00">2025.03.06</time><span>约 3 分钟</span><button id="copy-link" class="share-link"><svg class="glyph" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3M12 15V2M7.5 6.5 12 2l4.5 4.5"></path></svg> 复制链接</button></div></div><div class="columns story reading-columns"><aside class="bookmarks"><details class="table-contents" open><summary>文章目录 <svg class="glyph" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"></path></svg></summary><nav aria-label="文章目录"><a class="minor" href="#%E5%BC%95%E5%AD%90%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E8%A1%A5%E7%A0%81%EF%BC%9F">引子：为什么需要补码？</a><a href="#%E4%B8%80%E3%80%81%E5%8E%9F%E7%A0%81%EF%BC%9A%E6%9C%80%E7%9B%B4%E7%99%BD%E7%9A%84%E8%A1%A8%E8%BE%BE">一、原码：最直白的表达</a><a href="#%E4%BA%8C%E3%80%81%E5%8F%8D%E7%A0%81%EF%BC%9A%E9%95%9C%E5%83%8F%E4%B8%96%E7%95%8C%E7%9A%84%E5%B0%9D%E8%AF%95">二、反码：镜像世界的尝试</a><a href="#%E4%B8%89%E3%80%81%E8%A1%A5%E7%A0%81%EF%BC%9A%E7%BB%88%E6%9E%81%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88">三、补码：终极解决方案</a><a class="minor" href="#%E5%9B%9B%E3%80%81%E8%A1%A5%E7%A0%81%E8%BF%90%E7%AE%97%E7%9A%84%E9%AD%94%E6%B3%95%E6%BC%94%E7%A4%BA">四、补码运算的魔法演示</a><a href="#%E4%BA%94%E3%80%81%E8%A1%A5%E7%A0%81%E7%9A%84%E6%B7%B1%E5%BA%A6%E7%90%86%E8%A7%A3">五、补码的深度理解</a><a href="#%E5%85%AD%E3%80%81%E7%8E%B0%E4%BB%A3%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%9A%84%E8%A1%A5%E7%A0%81%E8%A7%84%E5%88%99">六、现代计算机的补码规则</a><a href="#%E8%B4%B9%E6%9B%BC%E6%8C%91%E6%88%98%EF%BC%9A%E4%BA%B2%E6%89%8B%E9%AA%8C%E8%AF%81">费曼挑战：亲手验证</a><a href="#%E7%BB%93%E8%AF%AD%EF%BC%9A%E6%95%B0%E5%AD%A6%E4%B8%8E%E5%B7%A5%E7%A8%8B%E7%9A%84%E5%AE%8C%E7%BE%8E%E8%81%94%E5%A7%BB">结语：数学与工程的完美联姻</a></nav></details><div class="reading-tools"><div class="tags-line"><a href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a><a href="/tags/C%E8%AF%AD%E8%A8%80/"># C语言</a></div><a class="back-top" href="#main"><svg class="glyph" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M4 11l8-8 8 8"></path></svg> 回到开头</a></div></aside><div class="story-column"><article id="board" class="entry-content"><h4 id="引子：为什么需要补码？"><strong>引子：为什么需要补码？</strong></h4>
+<p>假设你有一个老式温度计，刻度从-10°C到+30°C。如果只能使用正数表示，你会如何记录零下的温度？这就像计算机面临的困境：它只能处理0和1，却要表示正负数并正确运算。原码、反码、补码正是解决这一问题的精妙方案。</p>
 <hr>
-<h3 id="一、原码：最直白的表达"><a href="#一、原码：最直白的表达" class="headerlink" title="一、原码：最直白的表达"></a><strong>一、原码：最直白的表达</strong></h3><p><strong>定义</strong>：原码是二进制的”身份证”：  </p>
+<h3 id="一、原码：最直白的表达"><strong>一、原码：最直白的表达</strong></h3>
+<p><strong>定义</strong>：原码是二进制的“身份证”：</p>
 <ul>
-<li><strong>最高位为符号位</strong>（0正1负）  </li>
+<li><strong>最高位为符号位</strong>（0正1负）</li>
 <li><strong>剩余位为数值绝对值</strong></li>
 </ul>
-<p><strong>例子</strong>（4位二进制）：  </p>
+<p><strong>例子</strong>（4位二进制）：</p>
 <ul>
-<li><code>+3</code> → 符号位0 + 绝对值11 → <strong>0 011</strong>  </li>
+<li><code>+3</code> → 符号位0 + 绝对值11 → <strong>0 011</strong></li>
 <li><code>-3</code> → 符号位1 + 绝对值11 → <strong>1 011</strong></li>
 </ul>
-<p><strong>痛点</strong>：  </p>
+<p><strong>痛点</strong>：</p>
 <ol>
-<li><strong>零的歧义</strong>：<code>0 000</code>和<code>1 000</code>都表示零  </li>
+<li><strong>零的歧义</strong>：<code>0 000</code>和<code>1 000</code>都表示零</li>
 <li><strong>运算灾难</strong>：<code>(+1) + (-1) = 1 001 + 1 001 = 1 010 = -2</code>（明显错误！）</li>
 </ol>
 <hr>
-<h3 id="二、反码：镜像世界的尝试"><a href="#二、反码：镜像世界的尝试" class="headerlink" title="二、反码：镜像世界的尝试"></a><strong>二、反码：镜像世界的尝试</strong></h3><p><strong>定义</strong>：  </p>
+<h3 id="二、反码：镜像世界的尝试"><strong>二、反码：镜像世界的尝试</strong></h3>
+<p><strong>定义</strong>：</p>
 <ul>
-<li><strong>正数</strong>：与原码相同  </li>
+<li><strong>正数</strong>：与原码相同</li>
 <li><strong>负数</strong>：符号位不变，数值位<strong>按位取反</strong></li>
 </ul>
-<p><strong>例子</strong>：  </p>
+<p><strong>例子</strong>：</p>
 <ul>
 <li><code>-3</code> → 原码<code>1 011</code> → 反码<code>1 100</code></li>
 </ul>
-<p><strong>运算实验</strong>：  </p>
-<figure class="highlight asciidoc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs asciidoc"><span class="hljs-code">  (+3) 0 011  </span><br>+ (-3) 1 100  <br><span class="hljs-section">= 1 111 → 反码表示-0</span><br></code></pre></td></tr></table></figure>
-<p><strong>问题</strong>：  </p>
+<p><strong>运算实验</strong>：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>  (+3) 0 011  </span></span>
+<span class="line"><span>+ (-3) 1 100  </span></span>
+<span class="line"><span>= 1 111 → 反码表示-0</span></span></code></pre>
+<p><strong>问题</strong>：</p>
 <ul>
-<li>零仍有<code>0 000</code>和<code>1 111</code>两种形式  </li>
+<li>零仍有<code>0 000</code>和<code>1 111</code>两种形式</li>
 <li>跨零运算仍会出错（例如<code>-1 + 2</code>）</li>
 </ul>
 <hr>
-<h3 id="三、补码：终极解决方案"><a href="#三、补码：终极解决方案" class="headerlink" title="三、补码：终极解决方案"></a><strong>三、补码：终极解决方案</strong></h3><p><strong>定义</strong>（划重点！）：  </p>
+<h3 id="三、补码：终极解决方案"><strong>三、补码：终极解决方案</strong></h3>
+<p><strong>定义</strong>（划重点！）：</p>
 <ul>
-<li><strong>正数</strong>：与原码相同  </li>
+<li><strong>正数</strong>：与原码相同</li>
 <li><strong>负数</strong>：反码 + 1（<strong>符号位参与运算</strong>）</li>
 </ul>
-<p><strong>转换三步法</strong>（以-3为例）：  </p>
+<p><strong>转换三步法</strong>（以-3为例）：</p>
 <ol>
-<li>原码：<code>1 011</code>  </li>
-<li>反码：<code>1 100</code>  </li>
+<li>原码：<code>1 011</code></li>
+<li>反码：<code>1 100</code></li>
 <li>补码：<code>1 100 + 1 = 1 101</code></li>
 </ol>
-<p><strong>神奇特性</strong>：  </p>
+<p><strong>神奇特性</strong>：</p>
 <ul>
-<li><strong>统一加减法</strong>：减法变补码加法  </li>
-<li><strong>消除-0</strong>：补码中<code>1 111</code>表示-1而非-0  </li>
+<li><strong>统一加减法</strong>：减法变补码加法</li>
+<li><strong>消除-0</strong>：补码中<code>1 111</code>表示-1而非-0</li>
 <li><strong>自动溢出处理</strong>：超出位宽的值自然截断</li>
 </ul>
 <hr>
-<h4 id="四、补码运算的魔法演示"><a href="#四、补码运算的魔法演示" class="headerlink" title="四、补码运算的魔法演示"></a><strong>四、补码运算的魔法演示</strong></h4><p><strong>案例1</strong>：<code>(+3) + (-3)</code>  </p>
-<figure class="highlight asciidoc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs asciidoc"><span class="hljs-code">  0 011  (+3补码)  </span><br>+ 1 101  (-3补码)  <br><span class="hljs-section">= 10 000 → 截断高位 → 0 000 ✅</span><br></code></pre></td></tr></table></figure>
-
-<p><strong>案例2</strong>：<code>(-2) + (-3)</code>（4位系统）  </p>
-<figure class="highlight asciidoc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs asciidoc"><span class="hljs-code">  1 110  (-2补码)  </span><br>+ 1 101  (-3补码)  <br><span class="hljs-section">= 11 011 → 截断高位 → 1 011 → 原码1 101 = -5 ❌  </span><br></code></pre></td></tr></table></figure>
+<h4 id="四、补码运算的魔法演示"><strong>四、补码运算的魔法演示</strong></h4>
+<p><strong>案例1</strong>：<code>(+3) + (-3)</code></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>  0 011  (+3补码)  </span></span>
+<span class="line"><span>+ 1 101  (-3补码)  </span></span>
+<span class="line"><span>= 10 000 → 截断高位 → 0 000 ✅</span></span></code></pre>
+<p><strong>案例2</strong>：<code>(-2) + (-3)</code>（4位系统）</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>  1 110  (-2补码)  </span></span>
+<span class="line"><span>+ 1 101  (-3补码)  </span></span>
+<span class="line"><span>= 11 011 → 截断高位 → 1 011 → 原码1 101 = -5 ❌  </span></span></code></pre>
 <p><strong>溢出警示</strong>：4位补码范围是-8~+7，-5仍在范围内，但若结果超出范围就会出错。</p>
 <hr>
-<h3 id="五、补码的深度理解"><a href="#五、补码的深度理解" class="headerlink" title="五、补码的深度理解"></a><strong>五、补码的深度理解</strong></h3><ol>
-<li><p><strong>模运算思维</strong>：<br>补码的本质是<strong>模数系统</strong>。以4位系统为例：  </p>
+<h3 id="五、补码的深度理解"><strong>五、补码的深度理解</strong></h3>
+<ol>
+<li>
+<p><strong>模运算思维</strong>：<br>
+补码的本质是<strong>模数系统</strong>。以4位系统为例：</p>
 <ul>
-<li>模&#x3D;16（2^4）  </li>
+<li>模=16（2^4）</li>
 <li><code>-3 ≡ 16 - 3 = 13 → 补码1101</code></li>
 </ul>
 </li>
-<li><p><strong>日常类比</strong>：<br>想象钟表：  </p>
+<li>
+<p><strong>日常类比</strong>：<br>
+想象钟表：</p>
 <ul>
-<li>当前时间10点，要回拨3小时 → <strong>10 - 3 &#x3D; 7</strong>  </li>
-<li>等价于向前拨13小时 → <strong>10 + 13 &#x3D; 23 → 23 mod 12 &#x3D; 7</strong></li>
+<li>当前时间10点，要回拨3小时 → <strong>10 - 3 = 7</strong></li>
+<li>等价于向前拨13小时 → <strong>10 + 13 = 23 → 23 mod 12 = 7</strong></li>
 </ul>
 </li>
-<li><p><strong>硬件优势</strong>：<br>CPU只需加法器即可完成加减运算，极大简化电路设计。</p>
+<li>
+<p><strong>硬件优势</strong>：<br>
+CPU只需加法器即可完成加减运算，极大简化电路设计。</p>
 </li>
 </ol>
 <hr>
-<h3 id="六、现代计算机的补码规则"><a href="#六、现代计算机的补码规则" class="headerlink" title="六、现代计算机的补码规则"></a><strong>六、现代计算机的补码规则</strong></h3><ol>
-<li><strong>固定位宽</strong>：int通常是32位  </li>
-<li><strong>最小值陷阱</strong>：  <ul>
-<li>8位补码范围：-128 ~ +127  </li>
+<h3 id="六、现代计算机的补码规则"><strong>六、现代计算机的补码规则</strong></h3>
+<ol>
+<li><strong>固定位宽</strong>：int通常是32位</li>
+<li><strong>最小值陷阱</strong>：
+<ul>
+<li>8位补码范围：-128 ~ +127</li>
 <li><code>-128</code>没有原码和反码形式</li>
 </ul>
 </li>
-<li><strong>符号扩展</strong>：<br>扩展位数时，正数补0，负数补1  <figure class="highlight diff"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs diff"><span class="hljs-deletion">-3 (4位): 1101 → 8位: 11111101</span><br></code></pre></td></tr></table></figure></li>
+<li><strong>符号扩展</strong>：<br>
+扩展位数时，正数补0，负数补1
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>-3 (4位): 1101 → 8位: 11111101</span></span></code></pre>
+</li>
 </ol>
 <hr>
-<h3 id="费曼挑战：亲手验证"><a href="#费曼挑战：亲手验证" class="headerlink" title="费曼挑战：亲手验证"></a><strong>费曼挑战：亲手验证</strong></h3><p>试着用4位补码计算以下算式（答案见文末）：  </p>
+<h3 id="费曼挑战：亲手验证"><strong>费曼挑战：亲手验证</strong></h3>
+<p>试着用4位补码计算以下算式（答案见文末）：</p>
 <ol>
-<li><code>(-1) + (-2)</code>  </li>
-<li><code>(+5) - (+3)</code>（转换为补码加法）  </li>
+<li><code>(-1) + (-2)</code></li>
+<li><code>(+5) - (+3)</code>（转换为补码加法）</li>
 <li><code>(-4) + (+7)</code></li>
 </ol>
 <hr>
-<h3 id="结语：数学与工程的完美联姻"><a href="#结语：数学与工程的完美联姻" class="headerlink" title="结语：数学与工程的完美联姻"></a><strong>结语：数学与工程的完美联姻</strong></h3><p>补码不仅是数学智慧的结晶，更是工程实践的典范。它教会我们：复杂问题的解决方案，往往藏在看似违反直觉的对称美中。就像黑暗中的负片显影，补码让计算机在二进制的世界里，精准描绘出了完整的数字宇宙。</p>
-<p><strong>答案</strong>：  </p>
+<h3 id="结语：数学与工程的完美联姻"><strong>结语：数学与工程的完美联姻</strong></h3>
+<p>补码不仅是数学智慧的结晶，更是工程实践的典范。它教会我们：复杂问题的解决方案，往往藏在看似违反直觉的对称美中。就像黑暗中的负片显影，补码让计算机在二进制的世界里，精准描绘出了完整的数字宇宙。</p>
+<p><strong>答案</strong>：</p>
 <ol>
-<li><code>1101 + 1110 = 1011 → -3</code>  </li>
-<li><code>0101 + 1101 = 0010 → +2</code>  </li>
+<li><code>1101 + 1110 = 1011 → -3</code></li>
+<li><code>0101 + 1101 = 0010 → +2</code></li>
 <li><code>1100 + 0111 = 0011 → +3</code></li>
 </ol>
-
-                
-              </div>
-            
-            <hr/>
-            <div>
-              <div class="post-metas my-3">
-  
-    <div class="post-meta mr-3 d-flex align-items-center">
-      <i class="iconfont icon-category"></i>
-      
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" class="category-chain-item">学习笔记</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-    </div>
-  
-  
-    <div class="post-meta">
-      <i class="iconfont icon-tags"></i>
-      
-        <a href="/tags/C%E8%AF%AD%E8%A8%80/" class="print-no-link">#C语言</a>
-      
-    </div>
-  
-</div>
-
-
-              
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>原码、反码、补码：计算机中的&#34;数学魔术&#34;</div>
-      <div>https://l0x0hhh.github.io/2025/03/06/c原码反码补码/</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>鎏灏</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2025年3月6日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
-
-              
-                <div class="post-prevnext my-3">
-                  <article class="post-prev col-6">
-                    
-                    
-                      <a href="/2025/03/18/%E9%9A%8F%E7%AC%94/" title="随笔">
-                        <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">随笔</span>
-                        <span class="visible-mobile">上一篇</span>
-                      </a>
-                    
-                  </article>
-                  <article class="post-next col-6">
-                    
-                    
-                      <a href="/2025/02/20/c%E5%88%86%E6%94%AF%E5%BE%AA%E7%8E%AF/" title="C分支循环">
-                        <span class="hidden-mobile">C分支循环</span>
-                        <span class="visible-mobile">下一篇</span>
-                        <i class="iconfont icon-arrowright"></i>
-                      </a>
-                    
-                  </article>
-                </div>
-              
-            </div>
-
-            
-  
-  
-    <article id="comments" lazyload>
-      
-  <div id="valine"></div>
-  <script type="text/javascript">
-    Fluid.utils.loadComments('#valine', function() {
-      Fluid.utils.createScript('https://lib.baomitu.com/valine/1.5.1/Valine.min.js', function() {
-        var options = Object.assign(
-          {"appId":"qUomcK7TYGkdfl7MJY06WQyE-MdYXbMMI","appKey":"0XVVojD2eMMwUk7ET1QbLFOd","path":"window.location.pathname","placeholder":null,"avatar":"retro","meta":["nick","mail","link"],"requiredFields":[],"pageSize":10,"lang":"zh-CN","highlight":false,"recordIP":false,"serverURLs":"https://quomck7t.api.lncldglobal.com","emojiCDN":null,"emojiMaps":null,"enableQQ":false},
-          {
-            el: "#valine",
-            path: window.location.pathname
-          }
-        )
-        new Valine(options);
-        Fluid.utils.waitElementVisible('#valine .vcontent', () => {
-          var imgSelector = '#valine .vcontent img:not(.vemoji)';
-          Fluid.plugins.imageCaption(imgSelector);
-          Fluid.plugins.fancyBox(imgSelector);
-        })
-      });
-    });
-  </script>
-  <noscript>Please enable JavaScript to view the comments</noscript>
-
-
-    </article>
-  
-
-
-          </article>
-        </div>
-      </div>
-    </div>
-
-    <div class="side-col d-none d-lg-block col-lg-2">
-      
-  <aside class="sidebar" style="margin-left: -1rem">
-    <div id="toc">
-  <p class="toc-header">
-    <i class="iconfont icon-list"></i>
-    <span>目录</span>
-  </p>
-  <div class="toc-body" id="toc-body"></div>
-</div>
-
-
-
-  </aside>
-
-
-    </div>
-  </div>
-</div>
-
-
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-
-
-
-
-    
-
-    
-      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-      </a>
-    
-
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-    
-
-    
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-  
-    <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> <div class="statistics"> <a target="_blank" rel="noopener" href="https://developer.hitokoto.cn/" id="hitokoto_text"><span id="hitokoto"></span></a> <script src="https://v1.hitokoto.cn/?c=h&c=i&c=k&encode=js&select=%23hitokoto" defer></script> </div> <!-- 博客上线天数 --> <div> <span id="timeDate">载入天数...</span> <span id="times">载入时分秒...</span> <script src="/js/duration.js"></script> </div> 
-    </div>
-  
-  
-    <div class="statistics">
-  
-  
-
-  
-    
-      <span id="busuanzi_container_site_pv" style="display: none">
-        总访问量 
-        <span id="busuanzi_value_site_pv"></span>
-         次
-      </span>
-    
-    
-      <span id="busuanzi_container_site_uv" style="display: none">
-        总访客数 
-        <span id="busuanzi_value_site_uv"></span>
-         人
-      </span>
-    
-    
-
-  
-
-</div>
-
-  
-  
-</div>
-<!-- 鼠标点击特效 -->
-<canvas class="fireworks" style="position:fixed;left:0;top:0;z-index:99999999;pointer-events:none;"></canvas>
-<script src="/js/anime.min.js"></script>
-<script src="/js/fireworks.js"></script>
-  </footer>
-
-  <!-- Scripts -->
-  
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-      (function (window, document) {
-          var typing = Fluid.plugins.typing;
-          var subtitle = document.getElementById('subtitle');
-          if (!subtitle || !typing) {
-              return;
-          }
-          var text = subtitle.getAttribute('data-typed-text');
-          
-          typing(text);
-          
-      })(window, document);
-  </script>
- 
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
-    var toc = jQuery('#toc');
-    if (toc.length === 0 || !window.tocbot) { return; }
-    var boardCtn = jQuery('#board-ctn');
-    var boardTop = boardCtn.offset().top;
-
-    window.tocbot.init(Object.assign({
-      tocSelector     : '#toc-body',
-      contentSelector : '.markdown-body',
-      linkClass       : 'tocbot-link',
-      activeLinkClass : 'tocbot-active-link',
-      listClass       : 'tocbot-list',
-      isCollapsedClass: 'tocbot-is-collapsed',
-      collapsibleClass: 'tocbot-is-collapsible',
-      scrollSmooth    : true,
-      includeTitleTags: true,
-      headingsOffset  : -boardTop,
-    }, CONFIG.toc));
-    if (toc.find('.toc-list-item').length > 0) {
-      toc.css('visibility', 'visible');
-    }
-
-    Fluid.events.registerRefreshCallback(function() {
-      if ('tocbot' in window) {
-        tocbot.refresh();
-        var toc = jQuery('#toc');
-        if (toc.length === 0 || !tocbot) {
-          return;
-        }
-        if (toc.find('.toc-list-item').length > 0) {
-          toc.css('visibility', 'visible');
-        }
-      }
-    });
-  });
-</script>
-
-
-  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
-
-  <script>Fluid.plugins.codeWidget();</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
-    window.anchors.options = {
-      placement: CONFIG.anchorjs.placement,
-      visible  : CONFIG.anchorjs.visible
-    };
-    if (CONFIG.anchorjs.icon) {
-      window.anchors.options.icon = CONFIG.anchorjs.icon;
-    }
-    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
-    var res = [];
-    for (var item of el) {
-      res.push('.markdown-body > ' + item.trim());
-    }
-    if (CONFIG.anchorjs.placement === 'left') {
-      window.anchors.options.class = 'anchorjs-link-left';
-    }
-    window.anchors.add(res.join(', '));
-
-    Fluid.events.registerRefreshCallback(function() {
-      if ('anchors' in window) {
-        anchors.removeAll();
-        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
-        var res = [];
-        for (var item of el) {
-          res.push('.markdown-body > ' + item.trim());
-        }
-        if (CONFIG.anchorjs.placement === 'left') {
-          anchors.options.class = 'anchorjs-link-left';
-        }
-        anchors.add(res.join(', '));
-      }
-    });
-  });
-</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
-    Fluid.plugins.fancyBox();
-  });
-</script>
-
-
-  <script>Fluid.plugins.imageCaption();</script>
-
-  <script  src="/js/local-search.js" ></script>
-
-  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
-
-
-
-
-  
-<script src="/js/cs.js"></script>
-
-
-
-<!-- 主题的启动项，将它保持在最底部 -->
-<!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
-
-
-  
-
-  <noscript>
-    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
-  </noscript>
-</body>
-</html>
+</article><div class="article-footer"><div>鎏灏 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 <svg class="glyph" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><a class="back-top" href="#main"><svg class="glyph" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M4 11l8-8 8 8"></path></svg> 回到开头</a></div><nav class="next-story" aria-label="相邻文章"><a href="/2025/03/18/%E9%9A%8F%E7%AC%94/"><span><svg class="glyph" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"></path></svg> 更新一篇</span>随笔</a><a href="/2025/02/20/c%E5%88%86%E6%94%AF%E5%BE%AA%E7%8E%AF/"><span>更早一篇 <svg class="glyph" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></span>C分支循环</a></nav><section class="post-comments" aria-label="文章评论" data-article-path="2025/03/06/c原码反码补码" data-astro-cid-q6k6st6t><header data-astro-cid-q6k6st6t><h2 data-astro-cid-q6k6st6t>文章评论</h2><span data-astro-cid-q6k6st6t>评论暂未开放</span></header></section><script type="module" src="/_astro/PostComments.astro_astro_type_script_index_0_lang.BTbHTIFU.js"></script></div></div></main><footer class="page-end"><a href="/">© 2026 晚鲸</a><a href="/rss.xml">RSS <svg class="glyph" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10M6 18a1 1 0 1 1-2 0 1 1 0 1 1 2 0"></path></svg></a></footer><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="1lmQgt" prefix="r1" component-url="/_astro/MusicRoom.BpS_-_p0.js" component-export="default" renderer-url="/_astro/client.BqAL8Wt4.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;aurora-music&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;MusicRoom&quot;,&quot;value&quot;:true}" data-astro-transition-persist="aurora-music" await-children><dialog class="music-room" aria-label="音乐播放器"></dialog><!--astro:end--></astro-island><div role="status" class="notice" id="notice"></div><div class="ruler" aria-hidden="true"></div></body></html><script type="module">var e;async function t(e,t){try{await navigator.clipboard.writeText(e),window.meetToast?.(t)}catch{window.meetToast?.(`浏览器未允许复制，请手动选取。`)}}function n(){let n=document.querySelector(`.entry-content`);if(!n||n.dataset.bound)return;n.dataset.bound=`1`,e?.abort(),e=new AbortController;let{signal:r}=e,i=document.querySelector(`.reading-progress`),a=document.querySelector(`.table-contents`),o=Array.from(document.querySelectorAll(`.table-contents a`)),s=o.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))),c=matchMedia(`(width < 1160px)`);function l(){a&&(a.open=!c.matches)}l(),c.addEventListener(`change`,l,{signal:r}),o.forEach(e=>e.addEventListener(`click`,()=>{c.matches&&l()}));let u=-2;function d(){let e=n.getBoundingClientRect().bottom-window.innerHeight,t=scrollY+e;i.style.transform=`scaleX(`+(t>0?Math.min(1,Math.max(0,scrollY/t)):1)+`)`;let r=-1;for(let e=0;e<s.length;e++){let t=s[e];t&&t.getBoundingClientRect().top<=104&&(r=e)}if(u===r)return;u=r,o.forEach((e,t)=>{t===r?e.setAttribute(`aria-current`,`location`):e.removeAttribute(`aria-current`)});let l=o[r];if(l&&a&&!c.matches){let e=l.parentElement,t=l.getBoundingClientRect(),n=e.getBoundingClientRect();(t.bottom>n.bottom||t.top<n.top)&&(e.scrollTop+=t.top-n.top-n.height/3)}}d(),window.addEventListener(`scroll`,d,{passive:!0,signal:r}),window.addEventListener(`resize`,d,{signal:r}),document.fonts.ready.then(()=>{r.aborted||d()}),document.querySelector(`#copy-link`)?.addEventListener(`click`,()=>t(location.href,`已复制文章链接`));for(let e of n.querySelectorAll(`pre`)){let n=document.createElement(`div`);n.className=`snippet`,e.before(n);let r=document.createElement(`button`);r.type=`button`,r.textContent=`复制`,r.setAttribute(`aria-label`,`复制代码`),r.addEventListener(`click`,()=>t(e.innerText,`代码已复制`)),n.append(e,r)}}document.addEventListener(`astro:before-swap`,()=>e?.abort()),document.addEventListener(`astro:page-load`,n),n();</script>

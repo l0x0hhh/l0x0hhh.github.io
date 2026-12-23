@@ -1,395 +1,87 @@
-
-
-<!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
-
-
-
-<head><!-- hexo injector head_begin start --><link rel="stylesheet" href="/css/my-avatar.css"><!-- hexo injector head_begin end -->
-  <meta charset="UTF-8">
-
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
-  
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  
-  <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="鎏灏">
-  <meta name="keywords" content="奇思妙想">
-  
-    <meta name="description" content="各类函数的可积条件">
-<meta property="og:type" content="article">
-<meta property="og:title" content="可积条件">
-<meta property="og:url" content="https://l0x0hhh.github.io/2025/03/24/%E5%8F%AF%E7%A7%AF%E6%9D%A1%E4%BB%B6/index.html">
-<meta property="og:site_name" content="Aurora">
-<meta property="og:description" content="各类函数的可积条件">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2025-03-24T03:35:51.000Z">
-<meta property="article:modified_time" content="2025-03-24T11:31:02.023Z">
-<meta property="article:author" content="鎏灏">
-<meta property="article:tag" content="数学分析">
-<meta name="twitter:card" content="summary_large_image">
-  
-  
-    <meta name="referrer" content="no-referrer-when-downgrade">
-  
-  
-  <title>可积条件 - Aurora</title>
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
-
-
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
-
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
-
-
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-
-  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
-  
-    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
-  
-
-
-
-
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"l0x0hhh.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":60,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":"❡"},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
-
-    if (CONFIG.web_analytics.follow_dnt) {
-      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
-    }
-  </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-
-
-  
-<meta name="generator" content="Hexo 7.3.0"></head>
-
-
-<body>
-  
-
-  <header>
-    
-
-<div class="header-inner" style="height: 70vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>晚鲸</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/" target="_self">
-                <i class="iconfont icon-home-fill"></i>
-                <span>首页</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>归档</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/categories/" target="_self">
-                <i class="iconfont icon-category-fill"></i>
-                <span>分类</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/tags/" target="_self">
-                <i class="iconfont icon-tags-fill"></i>
-                <span>标签</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/links/" target="_self">
-                <i class="iconfont icon-link-fill"></i>
-                <span>友链</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="https://gitee.com/" target="_self">
-                <i class="iconfont icon-gitee-fill"></i>
-                <span>gitee</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="https://github.com/" target="_self">
-                <i class="iconfont icon-github-fill"></i>
-                <span>github</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/" target="_self">
-                <i class="iconfont icon-user-fill"></i>
-                <span>关于</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-</nav>
-
-  
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="可积条件"></span>
-          
-        </div>
-
-        
-          
-  <div class="mt-3">
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-author" aria-hidden="true"></i>
-        鎏灏
-      </span>
-    
-    
-      <span class="post-meta">
-        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
-        <time datetime="2025-03-24 11:35" pubdate>
-          2025年3月24日 中午
-        </time>
-      </span>
-    
-  </div>
-
-  <div class="mt-1">
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-chart"></i>
-        
-          1.9k 字
-        
-      </span>
-    
-
-    
-      <span class="post-meta mr-2">
-        <i class="iconfont icon-clock-fill"></i>
-        
-        
-        
-          17 分钟
-        
-      </span>
-    
-
-    
-    
-      
-        <span id="busuanzi_container_page_pv" style="display: none">
-          <i class="iconfont icon-eye" aria-hidden="true"></i>
-          <span id="busuanzi_value_page_pv"></span> 次
-        </span>
-        
-
-      
-    
-  </div>
-
-
-        
-      </div>
-
-      
-    </div>
-  </div>
-</div>
-
-</div>
-
-  </header>
-
-  <main>
-    
-      
-
-<div class="container-fluid nopadding-x">
-  <div class="row nomargin-x">
-    <div class="side-col d-none d-lg-block col-lg-2">
-      
-
-    </div>
-
-    <div class="col-lg-8 nopadding-x-md">
-      <div class="container nopadding-x-md" id="board-ctn">
-        <div id="board">
-          <article class="post-content mx-auto">
-            <h1 id="seo-header">可积条件</h1>
-            
-            
-              <div class="markdown-body">
-                
-                <h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><ul>
-<li>首先我们先明白什么是达布差，达布差就是达布上和减去达布下和，那么达布上和又是什么呢？达布上和就是一个区间长度乘上该区间的函数最大值，可以认为是函数该区间的上确界。同理可知达布下和。有数学直觉的朋友应该马上就明白了达布差其实就是矩形面积(振幅*小区间长度)。所以我们讨论可积就是讨论所有的达布差都是很小的值，所以后面的证明都是对达布差求和后证明其大小小于ε，也就是所有的矩形面积之和是 &lt; ε<br>大致思路都是一个 有界量 * 无穷小量导出求和是 &lt; ε<br>（如果有错误，大佬轻喷，可私我沟通。）<br>（比较口语，希望感受这种思想）</li>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0c0e"><meta name="description" content="各类函数的可积条件"><meta name="generator" content="Astro v7.5.3"><meta property="og:title" content="可积条件 · Aurora"><meta property="og:description" content="各类函数的可积条件"><meta property="og:image" content="https://l0x0hhh.github.io/images/whales-large.webp"><link rel="icon" href="/assets/sign.svg" type="image/svg+xml"><link rel="canonical" href="https://l0x0hhh.github.io/2025/03/24/%E5%8F%AF%E7%A7%AF%E6%9D%A1%E4%BB%B6/"><link rel="alternate" type="application/rss+xml" title="Aurora 文章订阅" href="/rss.xml"><link rel="preload" as="font" type="font/woff" href="/fonts/writing.woff" crossorigin="anonymous"><link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader.woff2" crossorigin="anonymous"><title>可积条件 · Aurora</title><script>
+    /* 同步应用访客选择，避免首页先闪过默认主题。 */
+    try {
+      const theme=localStorage.getItem('meet.theme')
+      if (['day','paper','night','blueprint'].includes(theme)) document.documentElement.dataset.theme=theme
+    } catch {}
+  </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CRptGS2k.js"></script><script src="/assets/night-radio.js" defer></script><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.C-7ZwhEC.js"></script><link rel="stylesheet" href="/_astro/Base.DboQJ4lm.css"><link rel="stylesheet" href="/_astro/_..Cc-NyQy9.css"><link rel="stylesheet" href="/_astro/pages.Cq335Zt_.css"></head><body class="reading-view"><a href="#main" class="skip">跳到正文</a><div class="graph-paper" aria-hidden="true"></div><div class="mobile-header"><a href="/" class="wordmark"><svg class="glyph" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17 6 6l5 7 8-7-3 11M4 20q6-3 14-1M20 2v4m-2-2h4"></path></svg>Aurora</a><div><button class="listen" data-music-room aria-label="打开播放器" aria-haspopup="dialog"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12 M9 17c0 4-6 5-6 1s6-4 6-1 M20 15c0 4-6 5-6 1s6-4 6-1"></path></svg></button><button class="color-toggle" aria-label="主题选择"><svg class="glyph" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"></path></svg></button><button id="menu-toggle" aria-label="打开导航" aria-expanded="false" aria-controls="site-nav"><svg class="glyph" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button></div></div><nav class="dock" id="site-nav" aria-label="站点导航"><a href="/" aria-label="首页" data-tip="首页" class="logo"><svg class="glyph" aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17 6 6l5 7 8-7-3 11M4 20q6-3 14-1M20 2v4m-2-2h4"></path></svg><span>首页</span></a><a href="/blog/" aria-label="文章" data-tip="文章" aria-current="page"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q6.5 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"></path></svg><span>文章</span></a><a href="/photos/" aria-label="相册" data-tip="相册"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l1.5-3h7L17 7h4q1 0 1 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9q0-2 1-2M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"></path></svg><span>相册</span></a><a href="/projects/" aria-label="作品" data-tip="作品"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg><span>作品</span></a><a href="/archives/" aria-label="归档" data-tip="归档"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v5H3zM5 9v10q0 1 1 1h12q1 0 1-1V9M10 13h4"></path></svg><span>归档</span></a><a href="/links/" aria-label="友链" data-tip="友链"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 14.5 5-5M7 12l-2.4 2.4a4.3 4.3 0 0 0 6 6l3.1-3.1a4.3 4.3 0 0 0-.1-6.2m3.4.9 2.4-2.4a4.3 4.3 0 0 0-6-6l-3.1 3.1a4.3 4.3 0 0 0 .1 6.2"></path></svg><span>友链</span></a><a href="/about/" aria-label="关于" data-tip="关于"><svg class="glyph" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 7a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 0 1 8.4 0M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg><span>关于</span></a><div class="divider"></div><button class="listen" data-music-room aria-label="打开播放器" aria-haspopup="dialog" data-tip="打开播放器"><svg class="glyph" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12 M9 17c0 4-6 5-6 1s6-4 6-1 M20 15c0 4-6 5-6 1s6-4 6-1"></path></svg></button></nav><aside class="palette" aria-label="页面外观"><div class="swatches"><button aria-label="夜色主题" data-tip="夜色" data-color="night"><span></span></button><button aria-label="晨光主题" data-tip="晨光" data-color="day"><span></span></button><button aria-label="手稿主题" data-tip="手稿" data-color="paper"><span></span></button><button aria-label="蓝图主题" data-tip="蓝图" data-color="blueprint"><span></span></button></div></aside><main id="main" class="page-shell"><div class="reading-progress" aria-hidden="true"></div><div class="post-heading" id="seo-header"><a class="backlink" href="/blog/"><svg class="glyph" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"></path></svg> 所有文章</a><h1>可积条件</h1><div class="byline"><a href="/about/"><img src="/images/avatar.webp" alt="" width="26" height="26"> 鎏灏</a><time datetime="2025-03-24T11:35:51+08:00">2025.03.24</time><span>约 6 分钟</span><button id="copy-link" class="share-link"><svg class="glyph" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3M12 15V2M7.5 6.5 12 2l4.5 4.5"></path></svg> 复制链接</button></div></div><div class="columns story reading-columns"><aside class="bookmarks"><details class="table-contents" open><summary>文章目录 <svg class="glyph" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"></path></svg></summary><nav aria-label="文章目录"><a class="minor" href="#%E5%89%8D%E8%A8%80">前言</a><a href="#%E5%8F%AF%E7%A7%AF%E7%9A%84%E5%85%85%E5%88%86%E6%9D%A1%E4%BB%B6">可积的充分条件</a><a class="minor" href="#%E4%B8%80%E3%80%81%E9%97%AD%E5%8C%BA%E9%97%B4%E4%B8%8A%E8%BF%9E%E7%BB%AD%E5%87%BD%E6%95%B0">一、闭区间上连续函数</a><a class="minor" href="#%E4%BA%8C%E3%80%81%E9%97%AD%E5%8C%BA%E9%97%B4%E4%B8%8A%E5%8D%95%E8%B0%83%E5%87%BD%E6%95%B0">二、闭区间上单调函数</a><a class="minor" href="#%E4%B8%89%E3%80%81%E9%97%AD%E5%8C%BA%E9%97%B4%E4%B8%8A%E6%9C%89%E9%99%90%E9%97%B4%E6%96%AD%E7%82%B9%E7%9A%84%E6%9C%89%E7%95%8C%E5%87%BD%E6%95%B0">三、闭区间上有限间断点的有界函数</a><a class="minor" href="#%E4%B8%89%E7%A7%8D%E8%AF%81%E6%98%8E%E7%9A%84%E5%BC%82%E5%90%8C%E5%88%86%E6%9E%90%E4%B8%8E%E6%9D%A1%E4%BB%B6%E7%9A%84%E5%BD%B1%E5%93%8D">三种证明的异同分析与条件的影响</a><a class="minor" href="#%E6%9C%80%E7%BB%88%E7%BB%93%E8%AE%BA">最终结论</a></nav></details><div class="reading-tools"><div class="tags-line"><a href="/categories/%E6%95%B0%E5%AD%A6/">数学</a><a href="/tags/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/"># 数学分析</a></div><a class="back-top" href="#main"><svg class="glyph" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M4 11l8-8 8 8"></path></svg> 回到开头</a></div></aside><div class="story-column"><article id="board" class="entry-content"><h3 id="前言">前言</h3>
+<ul>
+<li>首先我们先明白什么是达布差，达布差就是达布上和减去达布下和，那么达布上和又是什么呢？达布上和就是一个区间长度乘上该区间的函数最大值，可以认为是函数该区间的上确界。同理可知达布下和。有数学直觉的朋友应该马上就明白了达布差其实就是矩形面积(振幅*小区间长度)。所以我们讨论可积就是讨论所有的达布差都是很小的值，所以后面的证明都是对达布差求和后证明其大小小于ε，也就是所有的矩形面积之和是 &lt; ε
+大致思路都是一个 有界量 * 无穷小量导出求和是 &lt; ε
+（如果有错误，大佬轻喷，可私我沟通。）
+（比较口语，希望感受这种思想）</li>
 </ul>
 <hr>
-<h2 id="可积的充分条件"><a href="#可积的充分条件" class="headerlink" title="可积的充分条件"></a>可积的充分条件</h2><h3 id="一、闭区间上连续函数"><a href="#一、闭区间上连续函数" class="headerlink" title="一、闭区间上连续函数"></a><strong>一、闭区间上连续函数</strong></h3><h4 id="1-定理"><a href="#1-定理" class="headerlink" title="1. 定理"></a><strong>1. 定理</strong></h4><p>若f为[a,b]上的连续函数,则f在[a,b]上可积</p>
+<h2 id="可积的充分条件">可积的充分条件</h2>
+<h3 id="一、闭区间上连续函数"><strong>一、闭区间上连续函数</strong></h3>
+<h4 id="1-定理"><strong>1. 定理</strong></h4>
+<p>若f为[a,b]上的连续函数,则f在[a,b]上可积</p>
 <ul>
 <li><strong>连续函数</strong>：函数在闭区间上连续。</li>
 </ul>
-<h4 id="2-证明思路"><a href="#2-证明思路" class="headerlink" title="2. 证明思路"></a><strong>2. 证明思路</strong></h4><p>控制好分割（小区间）的细度，使得在该区间振幅足够小。<br>这里为什么要控制好分割呢？因为他好控制，因为分割求和后就是（b-a）,然后我们利用函数在闭区间上连续可以导出一致连续，就可以导出我们控制好分割的细度,即|x1 - x2|&lt; δ，那么就可以推出|f(x1) - f(x2)|&lt; ε&#x2F;b-a。（x1 x2为[a,b]上任意两个点）<br>好了此时wi（振幅）在每个小区间都是无穷小量，然后小区间的区间长度求和就是b-a，所以我们可以得到达布差求和就是 &lt;&#x3D; （ε&#x2F;b-a）*（b-a）&#x3D; ε。</p>
-<h4 id="3-结论"><a href="#3-结论" class="headerlink" title="3. 结论"></a><strong>3. 结论</strong></h4><ul>
+<h4 id="2-证明思路"><strong>2. 证明思路</strong></h4>
+<p>控制好分割（小区间）的细度，使得在该区间振幅足够小。
+这里为什么要控制好分割呢？因为他好控制，因为分割求和后就是（b-a）,然后我们利用函数在闭区间上连续可以导出一致连续，就可以导出我们控制好分割的细度,即|x1 - x2|&lt; δ，那么就可以推出|f(x1) - f(x2)|&lt; ε/b-a。（x1 x2为[a,b]上任意两个点）
+好了此时wi（振幅）在每个小区间都是无穷小量，然后小区间的区间长度求和就是b-a，所以我们可以得到达布差求和就是 &lt;= （ε/b-a）*（b-a）= ε。</p>
+<h4 id="3-结论"><strong>3. 结论</strong></h4>
+<ul>
 <li>连续函数在闭区间上可积。</li>
 </ul>
 <hr>
-<h3 id="二、闭区间上单调函数"><a href="#二、闭区间上单调函数" class="headerlink" title="二、闭区间上单调函数"></a><strong>二、闭区间上单调函数</strong></h3><h4 id="1-定理-1"><a href="#1-定理-1" class="headerlink" title="1. 定理"></a><strong>1. 定理</strong></h4><p>若f是[a,b]上的单调函数,则f在[a,b]上可积</p>
+<h3 id="二、闭区间上单调函数"><strong>二、闭区间上单调函数</strong></h3>
+<h4 id="1-定理-1"><strong>1. 定理</strong></h4>
+<p>若f是[a,b]上的单调函数,则f在[a,b]上可积</p>
 <ul>
 <li><strong>单调函数</strong>：函数在闭区间上单调递增或单调递减。</li>
 </ul>
-<h4 id="2-证明思路-1"><a href="#2-证明思路-1" class="headerlink" title="2. 证明思路"></a><strong>2. 证明思路</strong></h4><p>控制好wi振幅，限制好分割细度。<br>为什么要控制wi振幅呢？因为在单调函数中他好控制，因为振幅求和后就是f(b) - f(a)，由此可见任给ε&gt;0,只要||T||&lt; ε&#x2F;(f(b) - f(a))，就可以得到达布差求和就是 &lt;&#x3D; ε。（||T||是分割区间里最大长度）</p>
-<h4 id="3-结论-1"><a href="#3-结论-1" class="headerlink" title="3. 结论"></a><strong>3. 结论</strong></h4><ul>
+<h4 id="2-证明思路-1"><strong>2. 证明思路</strong></h4>
+<p>控制好wi振幅，限制好分割细度。
+为什么要控制wi振幅呢？因为在单调函数中他好控制，因为振幅求和后就是f(b) - f(a)，由此可见任给ε&gt;0,只要||T||&lt; ε/(f(b) - f(a))，就可以得到达布差求和就是 &lt;= ε。（||T||是分割区间里最大长度）</p>
+<h4 id="3-结论-1"><strong>3. 结论</strong></h4>
+<ul>
 <li>单调函数在闭区间上可积。</li>
 </ul>
 <hr>
-<h3 id="三、闭区间上有限间断点的有界函数"><a href="#三、闭区间上有限间断点的有界函数" class="headerlink" title="三、闭区间上有限间断点的有界函数"></a><strong>三、闭区间上有限间断点的有界函数</strong></h3><h4 id="1-定理-2"><a href="#1-定理-2" class="headerlink" title="1. 定理"></a><strong>1. 定理</strong></h4><p>若f是区间[a,b]上只有有限个间断点的有界函数,则f在[a,b]上可积.</p>
+<h3 id="三、闭区间上有限间断点的有界函数"><strong>三、闭区间上有限间断点的有界函数</strong></h3>
+<h4 id="1-定理-2"><strong>1. 定理</strong></h4>
+<p>若f是区间[a,b]上只有有限个间断点的有界函数,则f在[a,b]上可积.</p>
 <ul>
 <li><strong>间断点</strong>：函数在某个点上不连续。</li>
 <li><strong>有界函数</strong>：函数在闭区间上有界。</li>
 </ul>
-<h4 id="2-证明思路-2"><a href="#2-证明思路-2" class="headerlink" title="2. 证明思路"></a><strong>2. 证明思路</strong></h4><p>重在分而治之。将区间分为包含间断点的小邻域和连续部分。间断点邻域的总长度任意小，而连续部分通过一致连续性控制振幅。<br>包含间断点的这部分区间的振幅最大为2M（严谨一点可以是 M - m ,不过我们这里是|f(x)| &lt;&#x3D; M ），控制其区间长度就可以导出 其达布差总和被控制在ϵ&#x2F;2。<br>而连续部分我们可以用第一个讲的结论，即利用一致连续性限制振幅，控制其区间长度就可以导出 其达布差总和被控制在ϵ&#x2F;2。<br>两者相加就可以导出 其达布差总和被控制在ϵ。</p>
-<h4 id="3-结论-2"><a href="#3-结论-2" class="headerlink" title="3. 结论"></a><strong>3. 结论</strong></h4><ul>
+<h4 id="2-证明思路-2"><strong>2. 证明思路</strong></h4>
+<p>重在分而治之。将区间分为包含间断点的小邻域和连续部分。间断点邻域的总长度任意小，而连续部分通过一致连续性控制振幅。
+包含间断点的这部分区间的振幅最大为2M（严谨一点可以是 M - m ,不过我们这里是|f(x)| &lt;= M ），控制其区间长度就可以导出 其达布差总和被控制在ϵ/2。
+而连续部分我们可以用第一个讲的结论，即利用一致连续性限制振幅，控制其区间长度就可以导出 其达布差总和被控制在ϵ/2。
+两者相加就可以导出 其达布差总和被控制在ϵ。</p>
+<h4 id="3-结论-2"><strong>3. 结论</strong></h4>
+<ul>
 <li>有限间断点的有界函数在闭区间上可积。</li>
 </ul>
 <hr>
-<h3 id="三种证明的异同分析与条件的影响"><a href="#三种证明的异同分析与条件的影响" class="headerlink" title="三种证明的异同分析与条件的影响"></a><strong>三种证明的异同分析与条件的影响</strong></h3><h4 id="一、证明思路的异同"><a href="#一、证明思路的异同" class="headerlink" title="一、证明思路的异同"></a><strong>一、证明思路的异同</strong></h4><ol>
-<li><p><strong>共同点</strong>：  </p>
+<h3 id="三种证明的异同分析与条件的影响"><strong>三种证明的异同分析与条件的影响</strong></h3>
+<h4 id="一、证明思路的异同"><strong>一、证明思路的异同</strong></h4>
+<ol>
+<li>
+<p><strong>共同点</strong>：</p>
 <ul>
 <li><strong>核心目标</strong>：使达布上和与下和之差 <strong>U(T,f) - L(T,f) &lt; ε</strong> ，从而证明可积性。</li>
 </ul>
 </li>
-<li><p><strong>不同点</strong>：  </p>
+<li>
+<p><strong>不同点</strong>：</p>
 <ul>
-<li><strong>处理不连续性的方式</strong>：  <ul>
-<li><strong>有限间断点函数</strong>：将有限个间断点用长度任意小的小区间覆盖，隔离其影响（局部控制）。  </li>
-<li><strong>单调函数</strong>：利用总变差 <strong>f(b) - f(a)</strong> 的有限性（整体控制）。  </li>
+<li><strong>处理不连续性的方式</strong>：
+<ul>
+<li><strong>有限间断点函数</strong>：将有限个间断点用长度任意小的小区间覆盖，隔离其影响（局部控制）。</li>
+<li><strong>单调函数</strong>：利用总变差 <strong>f(b) - f(a)</strong> 的有限性（整体控制）。</li>
 <li><strong>连续函数</strong>：无间断点，直接利用一致连续性全局控制振幅。</li>
 </ul>
 </li>
-<li><strong>误差分配策略</strong>：  <ul>
-<li><strong>有限间断点</strong>：将误差分为“间断点附近”和“连续部分”两部分，分别控制（分治策略）。  </li>
-<li><strong>单调函数</strong>：直接将总变差与分割细度结合，线性控制误差（一步到位）。  </li>
+<li><strong>误差分配策略</strong>：
+<ul>
+<li><strong>有限间断点</strong>：将误差分为“间断点附近”和“连续部分”两部分，分别控制（分治策略）。</li>
+<li><strong>单调函数</strong>：直接将总变差与分割细度结合，线性控制误差（一步到位）。</li>
 <li><strong>连续函数</strong>：通过一致连续性统一限制所有子区间的振幅（全局均匀控制）。</li>
 </ul>
 </li>
@@ -397,34 +89,41 @@
 </li>
 </ol>
 <hr>
-<h4 id="二、条件对证明的本质影响"><a href="#二、条件对证明的本质影响" class="headerlink" title="二、条件对证明的本质影响"></a><strong>二、条件对证明的本质影响</strong></h4><ol>
-<li><p><strong>有限间断点的有界函数</strong>：  </p>
+<h4 id="二、条件对证明的本质影响"><strong>二、条件对证明的本质影响</strong></h4>
+<ol>
+<li>
+<p><strong>有限间断点的有界函数</strong>：</p>
 <ul>
-<li><strong>条件作用</strong>：间断点有限且函数有界，使得不连续性的影响可被局部隔离。  </li>
-<li><strong>证明本质</strong>：  <ul>
-<li>间断点构成零测集，其贡献通过微小区间覆盖被吸收。  </li>
+<li><strong>条件作用</strong>：间断点有限且函数有界，使得不连续性的影响可被局部隔离。</li>
+<li><strong>证明本质</strong>：
+<ul>
+<li>间断点构成零测集，其贡献通过微小区间覆盖被吸收。</li>
 <li>剩余连续部分利用一致连续性细化分割，确保振幅足够小。</li>
 </ul>
 </li>
 <li><strong>关键限制</strong>：若间断点无限但可数（如有理数点），则需更强的条件（如零测集）。</li>
 </ul>
 </li>
-<li><p><strong>单调函数</strong>：  </p>
+<li>
+<p><strong>单调函数</strong>：</p>
 <ul>
-<li><strong>条件作用</strong>：单调性隐含了有界性，且总变差 <strong>f(b) - f(a)</strong> 有限。  </li>
-<li><strong>证明本质</strong>：  <ul>
-<li>总变差的有限性允许将误差表达为 <strong>||T||⋅(f(b)−f(a))</strong> ，仅需||T||&lt; ε&#x2F;(f(b) - f(a)) 就可以得到达布差求和就是 &lt;&#x3D; ε。</li>
+<li><strong>条件作用</strong>：单调性隐含了有界性，且总变差 <strong>f(b) - f(a)</strong> 有限。</li>
+<li><strong>证明本质</strong>：
+<ul>
+<li>总变差的有限性允许将误差表达为 <strong>||T||⋅(f(b)−f(a))</strong> ，仅需||T||&lt; ε/(f(b) - f(a)) 就可以得到达布差求和就是 &lt;= ε。</li>
 <li>即使存在无限个跳跃点（如阶梯函数），总跳跃量仍有限。</li>
 </ul>
 </li>
 <li><strong>关键限制</strong>：单调性是不可或缺的，否则总变差可能无法计算求和（如振荡函数）。</li>
 </ul>
 </li>
-<li><p><strong>连续函数</strong>：  </p>
+<li>
+<p><strong>连续函数</strong>：</p>
 <ul>
-<li><strong>条件作用</strong>：闭区间上的连续函数必一致连续且有界。  </li>
-<li><strong>证明本质</strong>：  <ul>
-<li>一致连续性将局部振幅控制转化为全局均匀控制，无需特殊处理任何点。  ||T|| &lt; ε&#x2F;b-a。</li>
+<li><strong>条件作用</strong>：闭区间上的连续函数必一致连续且有界。</li>
+<li><strong>证明本质</strong>：
+<ul>
+<li>一致连续性将局部振幅控制转化为全局均匀控制，无需特殊处理任何点。  ||T|| &lt; ε/b-a。</li>
 <li>振幅与分割细度的结合直接保证达布和差任意小。</li>
 </ul>
 </li>
@@ -432,7 +131,8 @@
 </li>
 </ol>
 <hr>
-<h4 id="三、总结表格"><a href="#三、总结表格" class="headerlink" title="三、总结表格"></a><strong>三、总结表格</strong></h4><table>
+<h4 id="三、总结表格"><strong>三、总结表格</strong></h4>
+<table tabindex="0">
 <thead>
 <tr>
 <th><strong>函数类型</strong></th>
@@ -441,7 +141,8 @@
 <th><strong>本质依赖</strong></th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>有限间断点的有界函数</td>
 <td>有限个间断点 + 有界</td>
 <td>隔离间断点，分治控制</td>
@@ -459,459 +160,33 @@
 <td>一致连续性全局均匀控制振幅</td>
 <td>闭区间的一致连续性</td>
 </tr>
-</tbody></table>
+</tbody>
+</table>
 <hr>
-<h4 id="四、核心思想提炼"><a href="#四、核心思想提炼" class="headerlink" title="四、核心思想提炼"></a><strong>四、核心思想提炼</strong></h4><ol>
-<li><p><strong>可积性的统一框架</strong>：<br>可积性的本质是函数的“震荡”在积分意义下可被任意压制。无论函数特性如何，最终需构造分割使得震荡（矩形）总和（振幅×区间长度）足够小。</p>
+<h4 id="四、核心思想提炼"><strong>四、核心思想提炼</strong></h4>
+<ol>
+<li>
+<p><strong>可积性的统一框架</strong>：<br>
+可积性的本质是函数的“震荡”在积分意义下可被任意压制。无论函数特性如何，最终需构造分割使得震荡（矩形）总和（振幅×区间长度）足够小。</p>
 </li>
-<li><p><strong>条件的适配性</strong>：  </p>
+<li>
+<p><strong>条件的适配性</strong>：</p>
 <ul>
-<li><strong>有限间断点</strong>：通过局部覆盖处理非零测集的例外点。  </li>
-<li><strong>单调性</strong>：利用总变差的有限性，避免依赖点的局部性质。  </li>
+<li><strong>有限间断点</strong>：通过局部覆盖处理非零测集的例外点。</li>
+<li><strong>单调性</strong>：利用总变差的有限性，避免依赖点的局部性质。</li>
 <li><strong>连续性</strong>：一致连续性提供全局均匀性，简化控制逻辑。</li>
 </ul>
 </li>
-<li><p><strong>数学工具的差异性</strong>：  </p>
+<li>
+<p><strong>数学工具的差异性</strong>：</p>
 <ul>
-<li>有限间断点证明依赖覆盖引理（如有限覆盖定理）；  </li>
-<li>单调函数证明依赖望远镜求和与总变差；  </li>
+<li>有限间断点证明依赖覆盖引理（如有限覆盖定理）；</li>
+<li>单调函数证明依赖望远镜求和与总变差；</li>
 <li>连续函数证明依赖一致连续性定理。</li>
 </ul>
 </li>
 </ol>
 <hr>
-<h3 id="最终结论"><a href="#最终结论" class="headerlink" title="最终结论"></a><strong>最终结论</strong></h3><p>不同条件通过影响函数的震荡特性与结构，分别对应分治控制、整体变差约束或全局均匀性，但均回归于达布和差的任意小性，本质是可积性对局部不规则性的容忍与全局控制的平衡。</p>
-
-                
-              </div>
-            
-            <hr/>
-            <div>
-              <div class="post-metas my-3">
-  
-    <div class="post-meta mr-3 d-flex align-items-center">
-      <i class="iconfont icon-category"></i>
-      
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E6%95%B0%E5%AD%A6/" class="category-chain-item">数学</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-    </div>
-  
-  
-    <div class="post-meta">
-      <i class="iconfont icon-tags"></i>
-      
-        <a href="/tags/%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/" class="print-no-link">#数学分析</a>
-      
-    </div>
-  
-</div>
-
-
-              
-  
-
-  <div class="license-box my-3">
-    <div class="license-title">
-      <div>可积条件</div>
-      <div>https://l0x0hhh.github.io/2025/03/24/可积条件/</div>
-    </div>
-    <div class="license-meta">
-      
-        <div class="license-meta-item">
-          <div>作者</div>
-          <div>鎏灏</div>
-        </div>
-      
-      
-        <div class="license-meta-item license-meta-date">
-          <div>发布于</div>
-          <div>2025年3月24日</div>
-        </div>
-      
-      
-      
-        <div class="license-meta-item">
-          <div>许可协议</div>
-          <div>
-            
-              
-              
-                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
-                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
-                    <i class="iconfont icon-cc-by"></i>
-                  </span>
-                </a>
-              
-            
-          </div>
-        </div>
-      
-    </div>
-    <div class="license-icon iconfont"></div>
-  </div>
-
-
-
-              
-                <div class="post-prevnext my-3">
-                  <article class="post-prev col-6">
-                    
-                    
-                      <a href="/2025/03/29/%E6%97%A5%E8%AE%B0/" title="随笔">
-                        <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">随笔</span>
-                        <span class="visible-mobile">上一篇</span>
-                      </a>
-                    
-                  </article>
-                  <article class="post-next col-6">
-                    
-                    
-                      <a href="/2025/03/18/%E9%9A%8F%E7%AC%94/" title="随笔">
-                        <span class="hidden-mobile">随笔</span>
-                        <span class="visible-mobile">下一篇</span>
-                        <i class="iconfont icon-arrowright"></i>
-                      </a>
-                    
-                  </article>
-                </div>
-              
-            </div>
-
-            
-  
-  
-    <article id="comments" lazyload>
-      
-  <div id="valine"></div>
-  <script type="text/javascript">
-    Fluid.utils.loadComments('#valine', function() {
-      Fluid.utils.createScript('https://lib.baomitu.com/valine/1.5.1/Valine.min.js', function() {
-        var options = Object.assign(
-          {"appId":"qUomcK7TYGkdfl7MJY06WQyE-MdYXbMMI","appKey":"0XVVojD2eMMwUk7ET1QbLFOd","path":"window.location.pathname","placeholder":null,"avatar":"retro","meta":["nick","mail","link"],"requiredFields":[],"pageSize":10,"lang":"zh-CN","highlight":false,"recordIP":false,"serverURLs":"https://quomck7t.api.lncldglobal.com","emojiCDN":null,"emojiMaps":null,"enableQQ":false},
-          {
-            el: "#valine",
-            path: window.location.pathname
-          }
-        )
-        new Valine(options);
-        Fluid.utils.waitElementVisible('#valine .vcontent', () => {
-          var imgSelector = '#valine .vcontent img:not(.vemoji)';
-          Fluid.plugins.imageCaption(imgSelector);
-          Fluid.plugins.fancyBox(imgSelector);
-        })
-      });
-    });
-  </script>
-  <noscript>Please enable JavaScript to view the comments</noscript>
-
-
-    </article>
-  
-
-
-          </article>
-        </div>
-      </div>
-    </div>
-
-    <div class="side-col d-none d-lg-block col-lg-2">
-      
-  <aside class="sidebar" style="margin-left: -1rem">
-    <div id="toc">
-  <p class="toc-header">
-    <i class="iconfont icon-list"></i>
-    <span>目录</span>
-  </p>
-  <div class="toc-body" id="toc-body"></div>
-</div>
-
-
-
-  </aside>
-
-
-    </div>
-  </div>
-</div>
-
-
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-  
-
-
-
-
-
-
-
-    
-
-    
-      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-      </a>
-    
-
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-    
-
-    
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-  
-    <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> <div class="statistics"> <a target="_blank" rel="noopener" href="https://developer.hitokoto.cn/" id="hitokoto_text"><span id="hitokoto"></span></a> <script src="https://v1.hitokoto.cn/?c=h&c=i&c=k&encode=js&select=%23hitokoto" defer></script> </div> <!-- 博客上线天数 --> <div> <span id="timeDate">载入天数...</span> <span id="times">载入时分秒...</span> <script src="/js/duration.js"></script> </div> 
-    </div>
-  
-  
-    <div class="statistics">
-  
-  
-
-  
-    
-      <span id="busuanzi_container_site_pv" style="display: none">
-        总访问量 
-        <span id="busuanzi_value_site_pv"></span>
-         次
-      </span>
-    
-    
-      <span id="busuanzi_container_site_uv" style="display: none">
-        总访客数 
-        <span id="busuanzi_value_site_uv"></span>
-         人
-      </span>
-    
-    
-
-  
-
-</div>
-
-  
-  
-</div>
-<!-- 鼠标点击特效 -->
-<canvas class="fireworks" style="position:fixed;left:0;top:0;z-index:99999999;pointer-events:none;"></canvas>
-<script src="/js/anime.min.js"></script>
-<script src="/js/fireworks.js"></script>
-  </footer>
-
-  <!-- Scripts -->
-  
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-      (function (window, document) {
-          var typing = Fluid.plugins.typing;
-          var subtitle = document.getElementById('subtitle');
-          if (!subtitle || !typing) {
-              return;
-          }
-          var text = subtitle.getAttribute('data-typed-text');
-          
-          typing(text);
-          
-      })(window, document);
-  </script>
- 
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
-    var toc = jQuery('#toc');
-    if (toc.length === 0 || !window.tocbot) { return; }
-    var boardCtn = jQuery('#board-ctn');
-    var boardTop = boardCtn.offset().top;
-
-    window.tocbot.init(Object.assign({
-      tocSelector     : '#toc-body',
-      contentSelector : '.markdown-body',
-      linkClass       : 'tocbot-link',
-      activeLinkClass : 'tocbot-active-link',
-      listClass       : 'tocbot-list',
-      isCollapsedClass: 'tocbot-is-collapsed',
-      collapsibleClass: 'tocbot-is-collapsible',
-      scrollSmooth    : true,
-      includeTitleTags: true,
-      headingsOffset  : -boardTop,
-    }, CONFIG.toc));
-    if (toc.find('.toc-list-item').length > 0) {
-      toc.css('visibility', 'visible');
-    }
-
-    Fluid.events.registerRefreshCallback(function() {
-      if ('tocbot' in window) {
-        tocbot.refresh();
-        var toc = jQuery('#toc');
-        if (toc.length === 0 || !tocbot) {
-          return;
-        }
-        if (toc.find('.toc-list-item').length > 0) {
-          toc.css('visibility', 'visible');
-        }
-      }
-    });
-  });
-</script>
-
-
-  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
-
-  <script>Fluid.plugins.codeWidget();</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
-    window.anchors.options = {
-      placement: CONFIG.anchorjs.placement,
-      visible  : CONFIG.anchorjs.visible
-    };
-    if (CONFIG.anchorjs.icon) {
-      window.anchors.options.icon = CONFIG.anchorjs.icon;
-    }
-    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
-    var res = [];
-    for (var item of el) {
-      res.push('.markdown-body > ' + item.trim());
-    }
-    if (CONFIG.anchorjs.placement === 'left') {
-      window.anchors.options.class = 'anchorjs-link-left';
-    }
-    window.anchors.add(res.join(', '));
-
-    Fluid.events.registerRefreshCallback(function() {
-      if ('anchors' in window) {
-        anchors.removeAll();
-        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
-        var res = [];
-        for (var item of el) {
-          res.push('.markdown-body > ' + item.trim());
-        }
-        if (CONFIG.anchorjs.placement === 'left') {
-          anchors.options.class = 'anchorjs-link-left';
-        }
-        anchors.add(res.join(', '));
-      }
-    });
-  });
-</script>
-
-
-  
-<script>
-  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
-    Fluid.plugins.fancyBox();
-  });
-</script>
-
-
-  <script>Fluid.plugins.imageCaption();</script>
-
-  <script  src="/js/local-search.js" ></script>
-
-  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
-
-
-
-
-  
-<script src="/js/cs.js"></script>
-
-
-
-<!-- 主题的启动项，将它保持在最底部 -->
-<!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
-
-
-  
-
-  <noscript>
-    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
-  </noscript>
-</body>
-</html>
+<h3 id="最终结论"><strong>最终结论</strong></h3>
+<p>不同条件通过影响函数的震荡特性与结构，分别对应分治控制、整体变差约束或全局均匀性，但均回归于达布和差的任意小性，本质是可积性对局部不规则性的容忍与全局控制的平衡。</p>
+</article><div class="article-footer"><div>鎏灏 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 <svg class="glyph" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div><a class="back-top" href="#main"><svg class="glyph" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M4 11l8-8 8 8"></path></svg> 回到开头</a></div><nav class="next-story" aria-label="相邻文章"><a href="/2025/03/29/%E6%97%A5%E8%AE%B0/"><span><svg class="glyph" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"></path></svg> 更新一篇</span>随笔</a><a href="/2025/03/18/%E9%9A%8F%E7%AC%94/"><span>更早一篇 <svg class="glyph" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></span>随笔</a></nav><section class="post-comments" aria-label="文章评论" data-article-path="2025/03/24/可积条件" data-astro-cid-q6k6st6t><header data-astro-cid-q6k6st6t><h2 data-astro-cid-q6k6st6t>文章评论</h2><span data-astro-cid-q6k6st6t>评论暂未开放</span></header></section><script type="module" src="/_astro/PostComments.astro_astro_type_script_index_0_lang.BTbHTIFU.js"></script></div></div></main><footer class="page-end"><a href="/">© 2026 晚鲸</a><a href="/rss.xml">RSS <svg class="glyph" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10M6 18a1 1 0 1 1-2 0 1 1 0 1 1 2 0"></path></svg></a></footer><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="1lmQgt" prefix="r1" component-url="/_astro/MusicRoom.BpS_-_p0.js" component-export="default" renderer-url="/_astro/client.BqAL8Wt4.js" props="{&quot;data-astro-transition-persist&quot;:[0,&quot;aurora-music&quot;]}" ssr client="load" opts="{&quot;name&quot;:&quot;MusicRoom&quot;,&quot;value&quot;:true}" data-astro-transition-persist="aurora-music" await-children><dialog class="music-room" aria-label="音乐播放器"></dialog><!--astro:end--></astro-island><div role="status" class="notice" id="notice"></div><div class="ruler" aria-hidden="true"></div></body></html><script type="module">var e;async function t(e,t){try{await navigator.clipboard.writeText(e),window.meetToast?.(t)}catch{window.meetToast?.(`浏览器未允许复制，请手动选取。`)}}function n(){let n=document.querySelector(`.entry-content`);if(!n||n.dataset.bound)return;n.dataset.bound=`1`,e?.abort(),e=new AbortController;let{signal:r}=e,i=document.querySelector(`.reading-progress`),a=document.querySelector(`.table-contents`),o=Array.from(document.querySelectorAll(`.table-contents a`)),s=o.map(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))),c=matchMedia(`(width < 1160px)`);function l(){a&&(a.open=!c.matches)}l(),c.addEventListener(`change`,l,{signal:r}),o.forEach(e=>e.addEventListener(`click`,()=>{c.matches&&l()}));let u=-2;function d(){let e=n.getBoundingClientRect().bottom-window.innerHeight,t=scrollY+e;i.style.transform=`scaleX(`+(t>0?Math.min(1,Math.max(0,scrollY/t)):1)+`)`;let r=-1;for(let e=0;e<s.length;e++){let t=s[e];t&&t.getBoundingClientRect().top<=104&&(r=e)}if(u===r)return;u=r,o.forEach((e,t)=>{t===r?e.setAttribute(`aria-current`,`location`):e.removeAttribute(`aria-current`)});let l=o[r];if(l&&a&&!c.matches){let e=l.parentElement,t=l.getBoundingClientRect(),n=e.getBoundingClientRect();(t.bottom>n.bottom||t.top<n.top)&&(e.scrollTop+=t.top-n.top-n.height/3)}}d(),window.addEventListener(`scroll`,d,{passive:!0,signal:r}),window.addEventListener(`resize`,d,{signal:r}),document.fonts.ready.then(()=>{r.aborted||d()}),document.querySelector(`#copy-link`)?.addEventListener(`click`,()=>t(location.href,`已复制文章链接`));for(let e of n.querySelectorAll(`pre`)){let n=document.createElement(`div`);n.className=`snippet`,e.before(n);let r=document.createElement(`button`);r.type=`button`,r.textContent=`复制`,r.setAttribute(`aria-label`,`复制代码`),r.addEventListener(`click`,()=>t(e.innerText,`代码已复制`)),n.append(e,r)}}document.addEventListener(`astro:before-swap`,()=>e?.abort()),document.addEventListener(`astro:page-load`,n),n();</script>
